@@ -1,0 +1,1295 @@
+{
+ "generatedAt": "2026-12-05T19:15:12.559Z",
+ "note": "Raport o strukturze danych NEPTUN (neptun.in.ua). Próbki ucięte, tylko do diagnostyki formatu.",
+ "rest": [
+  {
+   "path": "threats",
+   "status": 200,
+   "ms": 146,
+   "contentType": "application/json",
+   "bytes": 8773,
+   "cors": "*",
+   "enums": {
+    "type": {
+     "recon": 1,
+     "uav": 13,
+     "kab": 3
+    },
+    "status": {
+     "active": 17
+    },
+    "lifecycle": {
+     "confirmed": 11,
+     "uncertain": 6
+    },
+    "positionQuality": {
+     "confirmed": 11,
+     "approx": 6
+    },
+    "confidenceLevel": {
+     "medium": 11,
+     "high": 6
+    },
+    "displayConfidence": {
+     "medium": 11,
+     "high": 6
+    }
+   },
+   "withTrail": [
+    {
+     "id": "trk_00422935",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Дніпропетровська область",
+     "district": "",
+     "locality": "Мирове",
+     "lat": 47.784163776853795,
+     "lon": 34.73030242695013,
+     "heading": null,
+     "confidenceLevel": "medium",
+     "sourceCount": 4,
+     "updatedAt": "2026-12-05T19:14:16Z",
+     "explanationShort": "БпЛА — Мирове, Дніпропетровська область. Підтверджень: 4.",
+     "status": "active",
+     "confirmedAt": "2026-12-05T19:14:16Z",
+     "uncertaintyKm": 25,
+     "positionQuality": "confirmed",
+     "trail": [
+      {
+       "lat": 47.77919842834825,
+       "lon": 34.73035344080464,
+       "t": "2026-12-05T19:12:41Z"
+      },
+      {
+       "lat": 47.78801105438262,
+       "lon": 34.730262900126206,
+       "t": "2026-12-05T19:12:48Z"
+      },
+      {
+       "lat": 47.784163776853795,
+       "lon": 34.73030242695013,
+       "t": "2026-12-05T19:14:16Z"
+      }
+     ],
+     "lifecycle": "confirmed",
+     "displayConfidence": "medium"
+    },
+    {
+     "id": "trk_00422996",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Чернігівська область",
+     "district": "",
+     "locality": "Гончарівське",
+     "lat": 51.53012198104924,
+     "lon": 31.330507867010702,
+     "heading": null,
+     "confidenceLevel": "high",
+     "sourceCount": 5,
+     "updatedAt": "2026-12-05T19:13:04Z",
+     "explanationShort": "БпЛА — Гончарівське, Чернігівська область. Підтверджень: 5.",
+     "status": "active",
+     "confirmedAt": "2026-12-05T19:13:04Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "confirmed",
+     "trail": [
+      {
+       "lat": 51.64582,
+       "lon": 31.17664,
+       "t": "2026-12-05T19:04:18Z"
+      },
+      {
+       "lat": 51.53012198104924,
+       "lon": 31.330507867010702,
+       "t": "2026-12-05T19:12:48Z"
+      }
+     ],
+     "lifecycle": "confirmed",
+     "displayConfidence": "high"
+    }
+   ],
+   "withCount": [
+    {
+     "id": "trk_00422952",
+     "type": "kab",
+     "title": "Керована авіабомба",
+     "region": "Запорізька область",
+     "district": "Нікопольський район",
+     "regionKey": "нікопольський",
+     "locality": "Запоріжжя",
+     "lat": 47.8388,
+     "lon": 35.1396,
+     "heading": null,
+     "confidenceLevel": "high",
+     "sourceCount": 14,
+     "count": 20,
+     "updatedAt": "2026-12-05T19:15:06Z",
+     "explanationShort": "Керована авіабомба — Запоріжжя, Запорізька область. Підтверджень: 14.",
+     "status": "active",
+     "confirmedAt": "2026-12-05T19:12:47Z",
+     "uncertaintyKm": 10,
+     "positionQuality": "confirmed",
+     "lifecycle": "confirmed",
+     "displayConfidence": "high"
+    },
+    {
+     "id": "trk_00422987",
+     "type": "uav",
+     "title": "Група БпЛА (2+)",
+     "region": "Харківська область",
+     "district": "",
+     "locality": "Ізюм",
+     "lat": 49.2129,
+     "lon": 37.2484,
+     "heading": null,
+     "confidenceLevel": "high",
+     "sourceCount": 3,
+     "count": 2,
+     "updatedAt": "2026-12-05T19:13:04Z",
+     "explanationShort": "БпЛА — Ізюм, Харківська область. Підтверджень: 3.",
+     "status": "active",
+     "confirmedAt": "2026-12-05T19:13:04Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "confirmed",
+     "lifecycle": "confirmed",
+     "displayConfidence": "high"
+    }
+   ],
+   "areaOnly": [],
+   "stale": [],
+   "topLevel": [
+    "epoch",
+    "seq",
+    "serverTime",
+    "threats"
+   ],
+   "shape": {
+    "type": "object",
+    "fields": {
+     "epoch": {
+      "type": "string"
+     },
+     "seq": {
+      "type": "number"
+     },
+     "serverTime": {
+      "type": "string"
+     },
+     "threats": {
+      "type": "array",
+      "length": 17,
+      "item": {
+       "type": "object",
+       "fields": {
+        "id": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "type": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "title": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "region": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "district": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "locality": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "lat": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "17/17"
+        },
+        "lon": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "17/17"
+        },
+        "heading": {
+         "types": [
+          "null",
+          "number"
+         ],
+         "presentIn": "17/17"
+        },
+        "confidenceLevel": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "sourceCount": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "17/17"
+        },
+        "updatedAt": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "explanationShort": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "status": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "confirmedAt": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "14/17"
+        },
+        "uncertaintyKm": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "17/17"
+        },
+        "positionQuality": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "lifecycle": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "displayConfidence": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "17/17"
+        },
+        "trail": {
+         "types": [
+          "array"
+         ],
+         "presentIn": "2/17",
+         "nested": {
+          "type": "array",
+          "length": 3,
+          "item": {
+           "types": [
+            "object"
+           ]
+          }
+         }
+        },
+        "regionKey": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "1/17"
+        },
+        "count": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "5/17"
+        },
+        "destination": {
+         "types": [
+          "boolean"
+         ],
+         "presentIn": "5/17"
+        },
+        "presumptiveCourse": {
+         "types": [
+          "boolean"
+         ],
+         "presentIn": "5/17"
+        }
+       }
+      }
+     }
+    }
+   },
+   "samples": [
+    {
+     "id": "trk_00422926",
+     "type": "recon",
+     "title": "Розвідувальний БпЛА",
+     "region": "Донецька область",
+     "district": "",
+     "locality": "Краматорськ",
+     "lat": 48.739,
+     "lon": 37.584,
+     "heading": null,
+     "confidenceLevel": "medium",
+     "sourceCount": 1,
+     "updatedAt": "2026-12-05T19:14:10Z",
+     "explanationShort": "Розвідувальний БпЛА — Краматорськ, Донецька область. Підтверджень: 1.",
+     "status": "active",
+     "confirmedAt": "2026-12-05T19:14:10Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "confirmed",
+     "lifecycle": "confirmed",
+     "displayConfidence": "medium"
+    },
+    {
+     "id": "trk_00422935",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Дніпропетровська область",
+     "district": "",
+     "locality": "Мирове",
+     "lat": 47.784163776853795,
+     "lon": 34.73030242695013,
+     "heading": null,
+     "confidenceLevel": "medium",
+     "sourceCount": 4,
+     "updatedAt": "2026-12-05T19:14:16Z",
+     "explanationShort": "БпЛА — Мирове, Дніпропетровська область. Підтверджень: 4.",
+     "status": "active",
+     "confirmedAt": "2026-12-05T19:14:16Z",
+     "uncertaintyKm": 25,
+     "positionQuality": "confirmed",
+     "trail": [
+      {
+       "lat": 47.77919842834825,
+       "lon": 34.73035344080464,
+       "t": "2026-12-05T19:12:41Z"
+      },
+      {
+       "lat": 47.78801105438262,
+       "lon": 34.730262900126206,
+       "t": "2026-12-05T19:12:48Z"
+      },
+      {
+       "lat": 47.784163776853795,
+       "lon": 34.73030242695013,
+       "t": "2026-12-05T19:14:16Z"
+      }
+     ],
+     "lifecycle": "confirmed",
+     "displayConfidence": "medium"
+    },
+    {
+     "id": "trk_00422952",
+     "type": "kab",
+     "title": "Керована авіабомба",
+     "region": "Запорізька область",
+     "district": "Нікопольський район",
+     "regionKey": "нікопольський",
+     "locality": "Запоріжжя",
+     "lat": 47.8388,
+     "lon": 35.1396,
+     "heading": null,
+     "confidenceLevel": "high",
+     "sourceCount": 14,
+     "count": 20,
+     "updatedAt": "2026-12-05T19:15:06Z",
+     "explanationShort": "Керована авіабомба — Запоріжжя, Запорізька область. Підтверджень: 14.",
+     "status": "active",
+     "confirmedAt": "2026-12-05T19:12:47Z",
+     "uncertaintyKm": 10,
+     "positionQuality": "confirmed",
+     "lifecycle": "confirmed",
+     "displayConfidence": "high"
+    }
+   ],
+   "scalarFields": {
+    "epoch": "rt-821130a1",
+    "seq": 189031,
+    "serverTime": "2026-12-05T19:15:10.979Z"
+   }
+  },
+  {
+   "path": "alerts",
+   "status": 200,
+   "ms": 24,
+   "contentType": "application/json",
+   "bytes": 3709,
+   "cors": "*",
+   "topLevel": [
+    "version",
+    "updatedAt",
+    "raions",
+    "oblasts"
+   ],
+   "shape": {
+    "type": "object",
+    "fields": {
+     "version": {
+      "type": "number"
+     },
+     "updatedAt": {
+      "type": "string"
+     },
+     "raions": {
+      "type": "array",
+      "length": 24,
+      "item": {
+       "type": "object",
+       "fields": {
+        "key": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "24/24"
+        },
+        "name": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "24/24"
+        },
+        "oblast": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "24/24"
+        },
+        "since": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "24/24"
+        },
+        "level": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "24/24"
+        }
+       }
+      }
+     },
+     "oblasts": {
+      "type": "array",
+      "length": 3,
+      "item": {
+       "type": "object",
+       "fields": {
+        "key": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        },
+        "name": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        },
+        "oblast": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        },
+        "since": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        },
+        "level": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        }
+       }
+      }
+     }
+    }
+   },
+   "samples": [
+    {
+     "key": "бахмутський",
+     "name": "Бахмутський район",
+     "oblast": "Донецька область",
+     "since": "2026-12-05T17:22:32.319087Z",
+     "level": "red"
+    },
+    {
+     "key": "бердянський",
+     "name": "Бердянський район",
+     "oblast": "Запорізька область",
+     "since": "2026-12-05T17:35:23.977493Z",
+     "level": "red"
+    },
+    {
+     "key": "богодухівський",
+     "name": "Богодухівський район",
+     "oblast": "Харківська область",
+     "since": "2026-12-05T19:08:47.995085Z",
+     "level": "red"
+    }
+   ],
+   "scalarFields": {
+    "version": 1796497947,
+    "updatedAt": "2026-12-05T19:12:27.891839787Z"
+   }
+  },
+  {
+   "path": "messages",
+   "status": 200,
+   "ms": 35,
+   "contentType": "application/json",
+   "bytes": 15464,
+   "cors": "*",
+   "topLevel": [
+    "messages",
+    "updatedAt"
+   ],
+   "shape": {
+    "type": "object",
+    "fields": {
+     "messages": {
+      "type": "array",
+      "length": 120,
+      "item": {
+       "type": "object",
+       "fields": {
+        "channel": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "50/50"
+        },
+        "text": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "50/50"
+        },
+        "date": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "50/50"
+        }
+       }
+      }
+     },
+     "updatedAt": {
+      "type": "string"
+     }
+    }
+   },
+   "samples": [
+    {
+     "channel": "@operatyvnohlep",
+     "text": "КАБи залітають на Космос",
+     "date": "2026-12-05T19:15:06Z"
+    },
+    {
+     "channel": "@operatyvnyi_donbas",
+     "text": "‼️ Слов'янськ Донецька область...\n\nСьогодні 👆\n\n🇺🇦 Донбас Оперативний\n✍️ Підписатись\n📩 Прислати фото/відео",
+     "date": "2026-12-05T19:14:57Z"
+    },
+    {
+     "channel": "@gnilayachereha",
+     "text": "Космос укриття!",
+     "date": "2026-12-05T19:14:56Z"
+    }
+   ],
+   "scalarFields": {
+    "updatedAt": "2026-12-05T19:15:10.36758593Z"
+   }
+  }
+ ],
+ "ws": {
+  "url": "/stream",
+  "frames": [
+   {
+    "type": "snapshot",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "threats": {
+       "type": "array",
+       "length": 17,
+       "item": {
+        "type": "object",
+        "fields": {
+         "id": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "type": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "title": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "region": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "district": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "locality": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "lat": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "17/17"
+         },
+         "lon": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "17/17"
+         },
+         "heading": {
+          "types": [
+           "null",
+           "number"
+          ],
+          "presentIn": "17/17"
+         },
+         "confidenceLevel": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "sourceCount": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "17/17"
+         },
+         "updatedAt": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "explanationShort": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "status": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "confirmedAt": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "14/17"
+         },
+         "uncertaintyKm": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "17/17"
+         },
+         "positionQuality": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "lifecycle": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "displayConfidence": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "17/17"
+         },
+         "trail": {
+          "types": [
+           "array"
+          ],
+          "presentIn": "2/17",
+          "nested": {
+           "type": "array",
+           "length": 3,
+           "item": {
+            "types": [
+             "object"
+            ]
+           }
+          }
+         },
+         "regionKey": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "1/17"
+         },
+         "count": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "5/17"
+         },
+         "destination": {
+          "types": [
+           "boolean"
+          ],
+          "presentIn": "5/17"
+         },
+         "presumptiveCourse": {
+          "types": [
+           "boolean"
+          ],
+          "presentIn": "5/17"
+         }
+        }
+       }
+      }
+     }
+    },
+    "sample": {
+     "threats": [
+      {
+       "id": "trk_00422926",
+       "type": "recon",
+       "title": "Розвідувальний БпЛА",
+       "region": "Донецька область",
+       "district": "",
+       "locality": "Краматорськ",
+       "lat": 48.739,
+       "lon": 37.584,
+       "heading": null,
+       "confidenceLevel": "medium",
+       "sourceCount": 1,
+       "updatedAt": "2026-12-05T19:14:10Z",
+       "explanationShort": "Розвідувальний БпЛА — Краматорськ, Донецька область. Підтверджень: 1.",
+       "status": "active",
+       "confirmedAt": "2026-12-05T19:14:10Z",
+       "uncertaintyKm": 4,
+       "positionQuality": "confirmed",
+       "lifecycle": "confirmed",
+       "displayConfidence": "medium"
+      },
+      {
+       "id": "trk_00422935",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Дніпропетровська область",
+       "district": "",
+       "locality": "Мирове",
+       "lat": 47.784163776853795,
+       "lon": 34.73030242695013,
+       "heading": null,
+       "confidenceLevel": "medium",
+       "sourceCount": 4,
+       "updatedAt": "2026-12-05T19:14:16Z",
+       "explanationShort": "БпЛА — Мирове, Дніпропетровська область. Підтверджень: 4.",
+       "status": "active",
+       "confirmedAt": "2026-12-05T19:14:16Z",
+       "uncertaintyKm": 25,
+       "positionQuality": "confirmed",
+       "trail": [
+        "{…}",
+        "{…}",
+        "{…}"
+       ],
+       "lifecycle": "confirmed",
+       "displayConfidence": "medium"
+      },
+      {
+       "id": "trk_00422952",
+       "type": "kab",
+       "title": "Керована авіабомба",
+       "region": "Запорізька область",
+       "district": "Нікопольський район",
+       "regionKey": "нікопольський",
+       "locality": "Запоріжжя",
+       "lat": 47.8388,
+       "lon": 35.1396,
+       "heading": null,
+       "confidenceLevel": "high",
+       "sourceCount": 14,
+       "count": 20,
+       "updatedAt": "2026-12-05T19:15:06Z",
+       "explanationShort": "Керована авіабомба — Запоріжжя, Запорізька область. Підтверджень: 14.",
+       "status": "active",
+       "confirmedAt": "2026-12-05T19:12:47Z",
+       "uncertaintyKm": 10,
+       "positionQuality": "confirmed",
+       "lifecycle": "confirmed",
+       "displayConfidence": "high"
+      },
+      {
+       "id": "trk_00422972",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Дніпропетровська область",
+       "district": "",
+       "locality": "Марганець",
+       "lat": 47.64,
+       "lon": 34.628,
+       "heading": null,
+       "confidenceLevel": "high",
+       "sourceCount": 2,
+       "updatedAt": "2026-12-05T19:14:16Z",
+       "explanationShort": "БпЛА — Марганець, Дніпропетровська область. Підтверджень: 2.",
+       "status": "active",
+       "confirmedAt": "2026-12-05T19:14:16Z",
+       "uncertaintyKm": 4,
+       "positionQuality": "confirmed",
+       "lifecycle": "confirmed",
+       "displayConfidence": "high"
+      },
+      {
+       "id": "trk_00422987",
+       "type": "uav",
+       "title": "Група БпЛА (2+)",
+       "region": "Харківська область",
+       "district": "",
+       "locality": "Ізюм",
+       "lat": 49.2129,
+       "lon": 37.2484,
+       "heading": null,
+       "confidenceLevel": "high",
+       "sourceCount": 3,
+       "count": 2,
+       "updatedAt": "2026-12-05T19:13:04Z",
+       "explanationShort": "БпЛА — Ізюм, Харківська область. Підтверджень: 3.",
+       "status": "active",
+       "confirmedAt": "2026-12-05T19:13:04Z",
+       "uncertaintyKm": 4,
+       "positionQuality": "confirmed",
+       "lifecycle": "confirmed",
+       "displayConfidence": "high"
+      }
+     ]
+    }
+   },
+   {
+    "type": "alerts",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "version": {
+       "type": "number"
+      },
+      "updatedAt": {
+       "type": "string"
+      },
+      "raions": {
+       "type": "array",
+       "length": 24,
+       "item": {
+        "type": "object",
+        "fields": {
+         "key": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "24/24"
+         },
+         "name": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "24/24"
+         },
+         "oblast": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "24/24"
+         },
+         "since": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "24/24"
+         },
+         "level": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "24/24"
+         }
+        }
+       }
+      },
+      "oblasts": {
+       "type": "array",
+       "length": 3,
+       "item": {
+        "type": "object",
+        "fields": {
+         "key": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         },
+         "name": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         },
+         "oblast": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         },
+         "since": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         },
+         "level": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         }
+        }
+       }
+      }
+     }
+    },
+    "sample": {
+     "version": 1796497947,
+     "updatedAt": "2026-12-05T19:12:27.891839787Z",
+     "raions": [
+      {
+       "key": "бахмутський",
+       "name": "Бахмутський район",
+       "oblast": "Донецька область",
+       "since": "2026-12-05T17:22:32.319087Z",
+       "level": "red"
+      },
+      {
+       "key": "бердянський",
+       "name": "Бердянський район",
+       "oblast": "Запорізька область",
+       "since": "2026-12-05T17:35:23.977493Z",
+       "level": "red"
+      },
+      {
+       "key": "богодухівський",
+       "name": "Богодухівський район",
+       "oblast": "Харківська область",
+       "since": "2026-12-05T19:08:47.995085Z",
+       "level": "red"
+      },
+      {
+       "key": "василівський",
+       "name": "Василівський район",
+       "oblast": "Запорізька область",
+       "since": "2026-12-05T17:35:23.755932Z",
+       "level": "red"
+      },
+      {
+       "key": "вишгородський",
+       "name": "Вишгородський район",
+       "oblast": "Київська область",
+       "since": "2026-12-05T19:11:58.896083Z",
+       "level": "yellow"
+      }
+     ],
+     "oblasts": [
+      {
+       "key": "автономна республіка крим",
+       "name": "Автономна Республіка Крим",
+       "oblast": "Автономна Республіка Крим",
+       "since": "2022-12-10T22:22:00Z",
+       "level": "red"
+      },
+      {
+       "key": "луганська",
+       "name": "Луганська область",
+       "oblast": "Луганська область",
+       "since": "2026-11-02T02:06:27.934655Z",
+       "level": "red"
+      },
+      {
+       "key": "севастополь",
+       "name": "Севастополь",
+       "oblast": "Автономна Республіка Крим",
+       "since": "2022-12-10T22:22:00Z",
+       "level": "red"
+      }
+     ]
+    }
+   },
+   {
+    "type": "heartbeat",
+    "keys": [
+     "type",
+     "ts"
+    ],
+    "shape": {
+     "type": "null"
+    },
+    "sample": {
+     "type": "heartbeat",
+     "ts": "2026-12-05T19:15:21.102Z"
+    }
+   },
+   {
+    "type": "upsert",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "id": {
+       "type": "string"
+      },
+      "type": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "district": {
+       "type": "string"
+      },
+      "locality": {
+       "type": "string"
+      },
+      "lat": {
+       "type": "number"
+      },
+      "lon": {
+       "type": "number"
+      },
+      "heading": {
+       "type": "null"
+      },
+      "confidenceLevel": {
+       "type": "string"
+      },
+      "sourceCount": {
+       "type": "number"
+      },
+      "count": {
+       "type": "number"
+      },
+      "updatedAt": {
+       "type": "string"
+      },
+      "explanationShort": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "confirmedAt": {
+       "type": "string"
+      },
+      "uncertaintyKm": {
+       "type": "number"
+      },
+      "positionQuality": {
+       "type": "string"
+      },
+      "lifecycle": {
+       "type": "string"
+      },
+      "displayConfidence": {
+       "type": "string"
+      }
+     }
+    },
+    "sample": {
+     "id": "trk_00422989",
+     "type": "kab",
+     "title": "Керована авіабомба",
+     "region": "Запорізька область",
+     "district": "",
+     "locality": "Кушугум",
+     "lat": 47.6586,
+     "lon": 35.2706,
+     "heading": null,
+     "confidenceLevel": "high",
+     "sourceCount": 5,
+     "count": 1,
+     "updatedAt": "2026-12-05T19:15:17Z",
+     "explanationShort": "Керована авіабомба — Кушугум, Запорізька область. Підтверджень: 5.",
+     "status": "active",
+     "confirmedAt": "2026-12-05T19:15:17Z",
+     "uncertaintyKm": 10,
+     "positionQuality": "confirmed",
+     "lifecycle": "confirmed",
+     "displayConfidence": "high"
+    }
+   },
+   {
+    "type": "upsert",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "id": {
+       "type": "string"
+      },
+      "type": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "district": {
+       "type": "string"
+      },
+      "locality": {
+       "type": "string"
+      },
+      "lat": {
+       "type": "number"
+      },
+      "lon": {
+       "type": "number"
+      },
+      "heading": {
+       "type": "number"
+      },
+      "confidenceLevel": {
+       "type": "string"
+      },
+      "sourceCount": {
+       "type": "number"
+      },
+      "updatedAt": {
+       "type": "string"
+      },
+      "explanationShort": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "confirmedAt": {
+       "type": "string"
+      },
+      "uncertaintyKm": {
+       "type": "number"
+      },
+      "positionQuality": {
+       "type": "string"
+      },
+      "lifecycle": {
+       "type": "string"
+      },
+      "displayConfidence": {
+       "type": "string"
+      },
+      "presumptiveCourse": {
+       "type": "boolean"
+      }
+     }
+    },
+    "sample": {
+     "id": "trk_00423018",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Чернігівська область",
+     "district": "",
+     "locality": "Семенівка",
+     "lat": 52.1786,
+     "lon": 32.58181,
+     "heading": 178.213,
+     "confidenceLevel": "high",
+     "sourceCount": 6,
+     "updatedAt": "2026-12-05T19:15:17Z",
+     "explanationShort": "БпЛА — Семенівка, Чернігівська область. Підтверджень: 6.",
+     "status": "active",
+     "confirmedAt": "2026-12-05T19:13:04Z",
+     "uncertaintyKm": 10,
+     "positionQuality": "confirmed",
+     "lifecycle": "confirmed",
+     "displayConfidence": "high",
+     "presumptiveCourse": true
+    }
+   }
+  ],
+  "opened": true
+ }
+}
