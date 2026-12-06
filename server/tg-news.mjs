@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { normalizeNews } from "../js/news.js";
 import { selectNews, markNewsSent, markSkipped, cleanSent, newsMessage, channelsFor, categoryOf, levelOf, sampleItems } from "./tg-news-lib.mjs";
+import { mirrorToWhatsApp } from "./wa-mirror.mjs";
 
 const BASE = process.env.EGIDA_BASE || "/opt/egida";
 const DATA = process.env.DATA_DIR || path.join(BASE, "data-repo");
@@ -36,7 +37,7 @@ async function send(chat, html) {
       body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true }), // powiadomienia normalne (z dźwiękiem)
       signal: AbortSignal.timeout(15000),
     });
-    if (r.ok) return true;
+    if (r.ok) { await mirrorToWhatsApp(chat, html); return true; } // kopia na WhatsApp (Goniec)
     const body = await r.text();
     if (r.status === 429 && attempt === 0) { const ra = Number(/"retry_after":\s*(\d+)/.exec(body)?.[1] || 3); await sleep(Math.min(ra, 8) * 1000 + 200); continue; }
     throw new Error(`Telegram ${r.status}: ${body.slice(0, 160)}`);

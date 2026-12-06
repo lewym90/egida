@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { fetchRso, parseRso, findItems } from "./rso.mjs";
 import { XMLParser } from "fast-xml-parser";
 import { selectForTelegram, tgText } from "./tg-policy.mjs";
+import { mirrorToWhatsApp } from "./wa-mirror.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = process.env.ALERTS_OUT || path.join(here, "..", "data", "alerts.json");
@@ -55,6 +56,7 @@ async function sendTelegram(channel, html) {
     signal: AbortSignal.timeout(15000),
   });
   if (!r.ok) throw new Error(`Telegram ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  await mirrorToWhatsApp(channel, html); // kopia na WhatsApp (Goniec) dla wybranego województwa
 }
 async function main() {
   if (process.argv.includes("--dump")) {

@@ -130,6 +130,12 @@ Alerty poziomu 2 z torem po weryfikacji formatu NEPTUN, zatwierdzenie treści (`
 - **Ocena wagi** (`js/classify.js`): „Zagrożenie atakiem z powietrza. Znajdź bezpieczne miejsce” = czerwone; „Rosyjski atak powietrzny na Ukrainie. Sytuacja jest monitorowana” = żółte ostrzeżenie; odwołanie kończy oba, ale nie kasuje np. ostrzeżenia powodziowego 3. stopnia w tym samym województwie.
 - **Strażnik** zgłasza, gdy strony RCB nie dało się odczytać przez 20 min.
 
+## Powiadomienia na WhatsApp (Goniec)
+
+- **`server/wa-mirror.mjs`:** każda wiadomość, która poszła na kanał Telegram województwa z `GONIEC_REGIONY` (domyślnie lubelskie), idzie też w tej samej treści do grupy WhatsApp przez Gońca (bot właściciela, repozytorium `lewym90/goniec`). Obejmuje wszystkich nadawców: `poll.mjs` (RSO), `rcb-watch.mjs` (Alerty RCB), `neptun-watch.mjs` (NEPTUN i wczesne ostrzeżenie), `tg-news.mjs` (wiadomości). Kopia tylko po udanej wysyłce na Telegram – tyle samo razy. HTML → formatowanie WhatsApp (`*`, `_`, link jako „tekst: adres”). Błąd Gońca nie psuje Telegrama.
+- **Włączenie (root):** `bash /opt/egida/repo/server/install.sh --whatsapp` – sam zakłada kanał Gońca `egida-lubelskie` (grupa „EGIDA Lubelskie”), zapisuje klucz w `/opt/egida/env` (`GONIEC_KLUCZ`, `GONIEC_URL=http://127.0.0.1:<port Gońca>`, `GONIEC_REGIONY`) i wysyła próbę. Wyłączenie: `--whatsapp-off` / `--whatsapp-on` (plik `/opt/egida/whatsapp.off`). Próba ręczna: `node wa-mirror.mjs --test`.
+- Testy: `server/test-wa-mirror.mjs` (6) i obserwator z atrapą Gońca w `server/test-early.mjs`.
+
 ## Wersja 50: wczesne ostrzeżenie (nieoficjalne)
 
 - **Źródła (bez kluczy i rejestracji):** wiadomości 89 kanałów z NEPTUN (przekaźnik już je odbiera) oraz publiczny podgląd kanału Sił Powietrznych ZSU `t.me/s/kpszsu`, czytany przez przekaźnik raz na minutę. Kanał „Повітряна тривога” (`air_alert_ua`) od 7.09.2026 nie publikuje alarmów – nie używamy.

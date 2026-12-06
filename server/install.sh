@@ -10,6 +10,8 @@
 #          bash install.sh --relay-caddy (JEDYNA opcja dotykająca Caddy: dodaje własny plik conf.d/egida-neptun.caddy z trasą /egida/neptun/*;
 #                                     Caddyfile i cudze pliki zostają nietknięte; test konfiguracji przed przeładowaniem i automatyczne wycofanie)
 #          bash install.sh --relay-off  (wyłączenie przekaźnika NEPTUN dla telefonów) / --relay-on (ponowne włączenie)
+#          bash install.sh --whatsapp   (kopie powiadomień kanału Telegram woj. lubelskiego do grupy WhatsApp przez Gońca: sam zakłada kanał
+#                                     „egida-lubelskie”, wpisuje klucz do /opt/egida/env i wysyła próbę) / --whatsapp-off / --whatsapp-on
 #          bash install.sh --watchdog-cron  (strażnik komunikatów co 10 min; pisze do Ciebie na Telegram, gdy dane nie docierają) / --watchdog-uncron
 set -euo pipefail
 BASE=/opt/egida
@@ -40,6 +42,41 @@ fi
 if [ "${1:-}" = "--neptun-tg-uncron" ]; then
   ( crontab -u "$US" -l 2>/dev/null | grep -v '# egida_neptun_tg' || true ) | crontab -u "$US" - ; echo "Wyłączono powiadomienia NEPTUN → Telegram."; exit 0
 fi
+set_env() { # set_env NAZWA WARTOŚĆ – podmienia albo dopisuje linię w /opt/egida/env (uprawnienia zostają 600, właściciel egida)
+  local tmp; tmp=$(mktemp); grep -v "^$1=" "$BASE/env" > "$tmp" || true; printf '%s=%s\n' "$1" "$2" >> "$tmp"
+  cat "$tmp" > "$BASE/env"; rm -f "$tmp"; chown "$US":"$US" "$BASE/env"; chmod 600 "$BASE/env"
+}
+wa_test() { runuser -u "$US" -- bash -c "set -a; . '$BASE/env'; set +a; cd '$BASE/repo/server' && '$BASE/node/bin/node' wa-mirror.mjs --test"; }
+if [ "${1:-}" = "--whatsapp" ]; then
+  [ -f "$BASE/env" ] || die "Najpierw zrób zwykłą instalację: bash install.sh"
+  command -v goniec >/dev/null || die "Nie widzę Gońca (polecenie goniec). Najpierw zainstaluj bota WhatsApp – instrukcja w repozytorium lewym90/goniec."
+  WA_ID="${2:-egida-lubelskie}"; WA_NAZWA="${3:-EGIDA Lubelskie}"; WA_REG="${4:-lubelskie}"
+  PORT=$( . /etc/goniec.env 2>/dev/null; echo "${GONIEC_PORT:-}" )
+  if grep -q '^GONIEC_KLUCZ=gon_' "$BASE/env" && [ "${FORCE_NEW_KEY:-}" != 1 ]; then
+    say "Klucz Gońca jest już w $BASE/env – nie zakładam kanału drugi raz"
+  else
+    say "Zakładam kanał Gońca „$WA_ID” (grupa WhatsApp „$WA_NAZWA”)"
+    OUT=$(goniec kanal "$WA_ID" "$WA_NAZWA" 2>&1 || true)
+    if ! printf '%s' "$OUT" | grep -q '"klucz"'; then
+      printf '%s' "$OUT" | grep -q 'już istnieje' || die "Goniec nie założył kanału: $(printf '%s' "$OUT" | head -n 3)"
+      echo "Kanał już istnieje – biorę dla niego nowy klucz (stary przestaje działać)."
+      OUT=$(goniec klucz "$WA_ID" 2>&1 || true)
+    fi
+    KEY=$(printf '%s' "$OUT" | grep -o '"klucz": *"gon_[^"]*"' | head -n1 | sed 's/.*"\(gon_[^"]*\)"/\1/')
+    [ -n "$KEY" ] || die "Nie odczytałem klucza z odpowiedzi Gońca: $(printf '%s' "$OUT" | grep -v klucz | head -n 3)"
+    set_env GONIEC_KLUCZ "$KEY"; unset KEY OUT
+    echo "Klucz zapisany w $BASE/env (nie pokazuję go)."
+  fi
+  if [ -n "$PORT" ]; then set_env GONIEC_URL "http://127.0.0.1:$PORT"; else set_env GONIEC_URL "https://188-68-247-201.sslip.io/goniec-api"; fi
+  set_env GONIEC_REGIONY "$WA_REG"
+  rm -f "$BASE/whatsapp.off"
+  say "Wiadomość próbna"
+  wa_test || die "Próba nie przeszła – wklej mi cały wynik."
+  echo; echo "Gotowe. Każde powiadomienie z kanału Telegram woj. $WA_REG pójdzie też do grupy „$WA_NAZWA” na WhatsAppie."
+  echo "Wyłączenie: bash $BASE/repo/server/install.sh --whatsapp-off"; exit 0
+fi
+if [ "${1:-}" = "--whatsapp-off" ]; then runuser -u "$US" -- touch "$BASE/whatsapp.off"; echo "Wyłączono kopie na WhatsApp (Telegram działa jak dotąd). Włączenie: --whatsapp-on"; exit 0; fi
+if [ "${1:-}" = "--whatsapp-on" ]; then rm -f "$BASE/whatsapp.off"; echo "Włączono kopie na WhatsApp."; wa_test || true; exit 0; fi
 if [ "${1:-}" = "--relay-caddy" ]; then
   CF=/etc/caddy/Caddyfile; CD=/etc/caddy/conf.d; SNIP="$CD/egida-neptun.caddy"; PORT="${NEPTUN_RELAY_PORT:-18960}"
   command -v caddy >/dev/null || die "Brak Caddy na serwerze."

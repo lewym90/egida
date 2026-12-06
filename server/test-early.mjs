@@ -122,12 +122,13 @@ t("treść Telegram: nieoficjalne, nie alarm, źródło, oryginalny tekst bez ws
 
 // ---------- obserwator Telegram (neptun-watch.mjs) z atrapą przekaźnika i Telegrama ----------
 {
-  const sent = [];
+  const sent = [], wa = [];
   let early = null;
   const srv = http.createServer((req, res) => {
     const u = req.url;
     if (u.startsWith("/egida/neptun/snapshot")) { res.setHeader("Content-Type", "application/json"); return res.end(JSON.stringify({ serverTime: new Date().toISOString(), version: 1, threats: [] })); }
     if (u.startsWith("/egida/neptun/early")) { res.setHeader("Content-Type", "application/json"); return res.end(JSON.stringify({ early })); }
+    if (u.startsWith("/goniec/wyslij")) { let b = ""; req.on("data", (c) => (b += c)); req.on("end", () => { wa.push({ auth: req.headers.authorization, ...JSON.parse(b) }); res.setHeader("Content-Type", "application/json"); res.end('{"ok":true}'); }); return; }
     if (u.startsWith("/botTEST/sendMessage")) { let b = ""; req.on("data", (c) => (b += c)); req.on("end", () => { sent.push(JSON.parse(b)); res.setHeader("Content-Type", "application/json"); res.end('{"ok":true}'); }); return; }
     res.statusCode = 404; res.end("{}");
   });
@@ -138,15 +139,19 @@ t("treść Telegram: nieoficjalne, nie alarm, źródło, oryginalny tekst bez ws
   E.add({ id: "tg:kpszsu/77", channel: "@kpszsu", date: new Date(now - 60000).toISOString(), text: "🚀 Волинь: крилаті ракети курсом на Ковель!" }, now);
   early = E.snapshot(now);
   const run = () => new Promise((resolve) => {
-    const p = spawn(process.execPath, [path.join(path.dirname(new URL(import.meta.url).pathname), "neptun-watch.mjs"), "--once"], { env: { ...process.env, NEPTUN_REST: "", NEPTUN_RELAY_LOCAL: `http://127.0.0.1:${port}/egida/neptun/snapshot`, TELEGRAM_API: `http://127.0.0.1:${port}`, TELEGRAM_BOT_TOKEN: "TEST", CHANNELS_FILE: path.join(dir, "channels.json"), NEPTUN_STATE: path.join(dir, "ns.json"), NEPTUN_HEALTH: path.join(dir, "nh.json"), NEPTUN_SEEN: path.join(dir, "seen.json"), EARLY_STATE: path.join(dir, "early.json") } });
+    const p = spawn(process.execPath, [path.join(path.dirname(new URL(import.meta.url).pathname), "neptun-watch.mjs"), "--once"], { env: { ...process.env, NEPTUN_REST: "", NEPTUN_RELAY_LOCAL: `http://127.0.0.1:${port}/egida/neptun/snapshot`, TELEGRAM_API: `http://127.0.0.1:${port}`, TELEGRAM_BOT_TOKEN: "TEST", CHANNELS_FILE: path.join(dir, "channels.json"), NEPTUN_STATE: path.join(dir, "ns.json"), NEPTUN_HEALTH: path.join(dir, "nh.json"), NEPTUN_SEEN: path.join(dir, "seen.json"), EARLY_STATE: path.join(dir, "early.json"), EGIDA_BASE: dir, GONIEC_KLUCZ: "gon_TEST", GONIEC_URL: `http://127.0.0.1:${port}/goniec`, GONIEC_REGIONY: "lubelskie", TELEGRAM_CHANNELS: "", TELEGRAM_PRIVATE: "", TELEGRAM_REGIONS: "" } });
     let out = ""; p.stdout.on("data", (c) => (out += c)); p.stderr.on("data", (c) => (out += c)); p.on("exit", () => resolve(out));
   });
   let out = await run();
   t("obserwator: wczesne ostrzeżenie z przekaźnika → Telegram tylko do lubelskiego (Wołyń), raz", () => {
     assert.equal(sent.length, 1, out); assert.equal(sent[0].chat_id, "-1001234567"); assert.match(sent[0].text, /WCZESNE OSTRZEŻENIE/);
   });
+  t("WhatsApp (Goniec): ta sama wiadomość dla lubelskiego, z kluczem kanału, formatowanie WhatsApp zamiast HTML", () => {
+    assert.equal(wa.length, 1, out); assert.equal(wa[0].auth, "Bearer gon_TEST");
+    assert.match(wa[0].tekst, /\*WCZESNE OSTRZEŻENIE · NIEOFICJALNE\*/); assert.doesNotMatch(wa[0].tekst, /<b>|&lt;|&amp;/);
+  });
   out = await run();
-  t("obserwator: kolejny przebieg nie wysyła tego samego drugi raz (stan w pliku)", () => { assert.equal(sent.length, 1, out); });
+  t("obserwator: kolejny przebieg nie wysyła tego samego drugi raz (stan w pliku) – ani na Telegram, ani na WhatsApp", () => { assert.equal(sent.length, 1, out); assert.equal(wa.length, 1, out); });
   srv.close();
 }
 console.log(`test-early: ${n} testów OK`);

@@ -13,6 +13,7 @@ import { candidates, decide, markSent, buildMessage } from "./neptun-notify.mjs"
 import { mergeSeen, loadSeen, saveSeen } from "./neptun-seen.mjs";
 import { fetchThreats, relayLocalUrl } from "./neptun-source.mjs";
 import { decideEarly, markEarlySent, buildEarlyMessage } from "./early-lib.mjs";
+import { mirrorToWhatsApp } from "./wa-mirror.mjs";
 
 const STATE_FILE = process.env.NEPTUN_STATE || "/opt/egida/neptun-state.json";
 const HEALTH_FILE = process.env.NEPTUN_HEALTH || "/opt/egida/neptun-health.json"; // znacznik ostatniego POPRAWNEGO odczytu (czyta go strażnik)
@@ -44,6 +45,7 @@ async function sendTelegram(chat, html) {
     signal: AbortSignal.timeout(15000),
   });
   if (!r.ok) throw new Error(`Telegram ${r.status}: ${(await r.text()).slice(0, 160)}`);
+  await mirrorToWhatsApp(chat, html, { log }); // kopia na WhatsApp (Goniec) dla wybranego województwa
 }
 
 const regions = await loadRegions();

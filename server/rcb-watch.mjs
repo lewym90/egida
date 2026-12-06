@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { RCB_LIST_URL, RCB_ORIGIN, parseList, parseAlertPage, toItems, isAirTopic } from "./rcb-gov-lib.mjs";
 import { robotsAllows } from "./alarm-lib.mjs";
 import { selectForTelegram, tgText } from "./tg-policy.mjs";
+import { mirrorToWhatsApp } from "./wa-mirror.mjs";
 
 const T0 = Date.now();
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -78,7 +79,7 @@ async function sendTelegram(chat, html) {
         body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true }),
         signal: AbortSignal.timeout(Math.max(3000, Math.min(10000, left() - 1000))),
       });
-      if (r.ok) return "ok";
+      if (r.ok) { await mirrorToWhatsApp(chat, html, { log }); return "ok"; } // kopia na WhatsApp (Goniec)
       const body = await r.text();
       if (r.status === 429) { const wait = Number(/retry_after"?\s*:\s*(\d+)/.exec(body)?.[1]) || 3; if (wait * 1000 > left() - 3000) return "retry"; await sleep(wait * 1000 + 300); continue; }
       if (r.status >= 500) { await sleep(1500 * (attempt + 1)); continue; }
