@@ -1,0 +1,1405 @@
+{
+ "generatedAt": "2026-12-06T16:15:11.552Z",
+ "note": "Raport o strukturze danych NEPTUN (neptun.in.ua). Próbki ucięte, tylko do diagnostyki formatu.",
+ "rest": [
+  {
+   "path": "threats",
+   "status": 200,
+   "ms": 138,
+   "contentType": "application/json",
+   "bytes": 22623,
+   "cors": "*",
+   "enums": {
+    "type": {
+     "uav": 42,
+     "fpv": 1
+    },
+    "status": {
+     "active": 43
+    },
+    "lifecycle": {
+     "uncertain": 24,
+     "confirmed": 19
+    },
+    "positionQuality": {
+     "approx": 24,
+     "confirmed": 19
+    },
+    "confidenceLevel": {
+     "medium": 30,
+     "high": 13
+    },
+    "displayConfidence": {
+     "medium": 30,
+     "high": 13
+    }
+   },
+   "withTrail": [
+    {
+     "id": "trk_00424927",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Чернігівська область",
+     "district": "",
+     "locality": "Носівка",
+     "lat": 51.026890006078524,
+     "lon": 31.606665288954055,
+     "heading": 113.645,
+     "confidenceLevel": "medium",
+     "sourceCount": 1,
+     "updatedAt": "2026-12-06T16:10:34Z",
+     "explanationShort": "БпЛА курсом на Носівка. Підтверджень: 1.",
+     "status": "active",
+     "confirmedAt": "2026-12-06T16:10:34Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "approx",
+     "trail": [
+      {
+       "lat": 50.923370923465214,
+       "lon": 31.63294829252759,
+       "t": "2026-12-06T15:15:02Z"
+      },
+      {
+       "lat": 50.93240460713722,
+       "lon": 31.60042108859665,
+       "t": "2026-12-06T15:28:54Z"
+      },
+      {
+       "lat": 50.93746761790976,
+       "lon": 31.582190919168312,
+       "t": "2026-12-06T15:45:18Z"
+      },
+      {
+       "lat": 50.93892684706973,
+       "lon": 31.5769367342542,
+       "t": "2026-12-06T16:10:17Z"
+      }
+     ],
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true
+    },
+    {
+     "id": "trk_00425077",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Київська область",
+     "district": "",
+     "locality": "Велика Димерка",
+     "lat": 50.60263442364043,
+     "lon": 30.906045532629207,
+     "heading": null,
+     "confidenceLevel": "high",
+     "sourceCount": 5,
+     "updatedAt": "2026-12-06T16:10:10Z",
+     "explanationShort": "БпЛА — Велика Димерка, Київська область. Підтверджень: 5.",
+     "status": "active",
+     "confirmedAt": "2026-12-06T16:10:10Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "confirmed",
+     "trail": [
+      {
+       "lat": 50.59333,
+       "lon": 30.90313,
+       "t": "2026-12-06T15:16:19Z"
+      },
+      {
+       "lat": 50.623689477166366,
+       "lon": 30.91264311437493,
+       "t": "2026-12-06T15:52:03Z"
+      },
+      {
+       "lat": 50.60263442364043,
+       "lon": 30.906045532629207,
+       "t": "2026-12-06T16:09:51Z"
+      }
+     ],
+     "lifecycle": "confirmed",
+     "displayConfidence": "high"
+    }
+   ],
+   "withCount": [
+    {
+     "id": "trk_00425121",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Полтавська область",
+     "district": "",
+     "locality": "Чутове",
+     "lat": 49.790995421870655,
+     "lon": 35.11572880739753,
+     "heading": 197.031,
+     "confidenceLevel": "medium",
+     "sourceCount": 6,
+     "count": 5,
+     "updatedAt": "2026-12-06T16:14:41Z",
+     "explanationShort": "БпЛА курсом на Чутове. Підтверджень: 6.",
+     "status": "active",
+     "confirmedAt": "2026-12-06T16:14:41Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "approx",
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true,
+     "presumptiveCourse": true
+    },
+    {
+     "id": "trk_00425159",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Київська область",
+     "district": "",
+     "locality": "Яготин",
+     "lat": 50.36955867846191,
+     "lon": 31.769839175547194,
+     "heading": 183.006,
+     "confidenceLevel": "medium",
+     "sourceCount": 3,
+     "count": 3,
+     "updatedAt": "2026-12-06T16:08:54Z",
+     "explanationShort": "БпЛА курсом на Яготин. Підтверджень: 3.",
+     "status": "active",
+     "confirmedAt": "2026-12-06T16:08:54Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "approx",
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true,
+     "presumptiveCourse": true
+    }
+   ],
+   "areaOnly": [],
+   "stale": [],
+   "topLevel": [
+    "epoch",
+    "seq",
+    "serverTime",
+    "threats"
+   ],
+   "shape": {
+    "type": "object",
+    "fields": {
+     "epoch": {
+      "type": "string"
+     },
+     "seq": {
+      "type": "number"
+     },
+     "serverTime": {
+      "type": "string"
+     },
+     "threats": {
+      "type": "array",
+      "length": 43,
+      "item": {
+       "type": "object",
+       "fields": {
+        "id": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "type": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "title": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "region": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "district": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "locality": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "lat": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "43/43"
+        },
+        "lon": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "43/43"
+        },
+        "heading": {
+         "types": [
+          "number",
+          "null"
+         ],
+         "presentIn": "43/43"
+        },
+        "confidenceLevel": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "sourceCount": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "43/43"
+        },
+        "updatedAt": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "explanationShort": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "status": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "confirmedAt": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "35/43"
+        },
+        "uncertaintyKm": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "43/43"
+        },
+        "positionQuality": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "trail": {
+         "types": [
+          "array"
+         ],
+         "presentIn": "9/43",
+         "nested": {
+          "type": "array",
+          "length": 4,
+          "item": {
+           "types": [
+            "object"
+           ]
+          }
+         }
+        },
+        "lifecycle": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "displayConfidence": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "43/43"
+        },
+        "destination": {
+         "types": [
+          "boolean"
+         ],
+         "presentIn": "22/43"
+        },
+        "count": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "4/43"
+        },
+        "presumptiveCourse": {
+         "types": [
+          "boolean"
+         ],
+         "presentIn": "21/43"
+        },
+        "regionKey": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "1/43"
+        }
+       }
+      }
+     }
+    }
+   },
+   "samples": [
+    {
+     "id": "trk_00424927",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Чернігівська область",
+     "district": "",
+     "locality": "Носівка",
+     "lat": 51.026890006078524,
+     "lon": 31.606665288954055,
+     "heading": 113.645,
+     "confidenceLevel": "medium",
+     "sourceCount": 1,
+     "updatedAt": "2026-12-06T16:10:34Z",
+     "explanationShort": "БпЛА курсом на Носівка. Підтверджень: 1.",
+     "status": "active",
+     "confirmedAt": "2026-12-06T16:10:34Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "approx",
+     "trail": [
+      {
+       "lat": 50.923370923465214,
+       "lon": 31.63294829252759,
+       "t": "2026-12-06T15:15:02Z"
+      },
+      {
+       "lat": 50.93240460713722,
+       "lon": 31.60042108859665,
+       "t": "2026-12-06T15:28:54Z"
+      },
+      {
+       "lat": 50.93746761790976,
+       "lon": 31.582190919168312,
+       "t": "2026-12-06T15:45:18Z"
+      },
+      {
+       "lat": 50.93892684706973,
+       "lon": 31.5769367342542,
+       "t": "2026-12-06T16:10:17Z"
+      }
+     ],
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true
+    },
+    {
+     "id": "trk_00425057",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Харківська область",
+     "district": "",
+     "locality": "Златопіль",
+     "lat": 49.464736851210226,
+     "lon": 36.24488319795434,
+     "heading": 191.02,
+     "confidenceLevel": "medium",
+     "sourceCount": 7,
+     "count": 1,
+     "updatedAt": "2026-12-06T16:11:26Z",
+     "explanationShort": "БпЛА курсом на Златопіль. Підтверджень: 7.",
+     "status": "active",
+     "confirmedAt": "2026-12-06T16:10:34Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "approx",
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true,
+     "presumptiveCourse": true
+    },
+    {
+     "id": "trk_00425077",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Київська область",
+     "district": "",
+     "locality": "Велика Димерка",
+     "lat": 50.60263442364043,
+     "lon": 30.906045532629207,
+     "heading": null,
+     "confidenceLevel": "high",
+     "sourceCount": 5,
+     "updatedAt": "2026-12-06T16:10:10Z",
+     "explanationShort": "БпЛА — Велика Димерка, Київська область. Підтверджень: 5.",
+     "status": "active",
+     "confirmedAt": "2026-12-06T16:10:10Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "confirmed",
+     "trail": [
+      {
+       "lat": 50.59333,
+       "lon": 30.90313,
+       "t": "2026-12-06T15:16:19Z"
+      },
+      {
+       "lat": 50.623689477166366,
+       "lon": 30.91264311437493,
+       "t": "2026-12-06T15:52:03Z"
+      },
+      {
+       "lat": 50.60263442364043,
+       "lon": 30.906045532629207,
+       "t": "2026-12-06T16:09:51Z"
+      }
+     ],
+     "lifecycle": "confirmed",
+     "displayConfidence": "high"
+    }
+   ],
+   "scalarFields": {
+    "epoch": "rt-821130a1",
+    "seq": 201972,
+    "serverTime": "2026-12-06T16:15:10.819Z"
+   }
+  },
+  {
+   "path": "alerts",
+   "status": 200,
+   "ms": 28,
+   "contentType": "application/json",
+   "bytes": 6653,
+   "cors": "*",
+   "topLevel": [
+    "version",
+    "updatedAt",
+    "raions",
+    "oblasts"
+   ],
+   "shape": {
+    "type": "object",
+    "fields": {
+     "version": {
+      "type": "number"
+     },
+     "updatedAt": {
+      "type": "string"
+     },
+     "raions": {
+      "type": "array",
+      "length": 45,
+      "item": {
+       "type": "object",
+       "fields": {
+        "key": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "45/45"
+        },
+        "name": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "45/45"
+        },
+        "oblast": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "45/45"
+        },
+        "since": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "45/45"
+        },
+        "level": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "45/45"
+        }
+       }
+      }
+     },
+     "oblasts": {
+      "type": "array",
+      "length": 4,
+      "item": {
+       "type": "object",
+       "fields": {
+        "key": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "4/4"
+        },
+        "name": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "4/4"
+        },
+        "oblast": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "4/4"
+        },
+        "since": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "4/4"
+        },
+        "level": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "4/4"
+        }
+       }
+      }
+     }
+    }
+   },
+   "samples": [
+    {
+     "key": "бахмутський",
+     "name": "Бахмутський район",
+     "oblast": "Донецька область",
+     "since": "2026-12-06T05:23:05.389252Z",
+     "level": "red"
+    },
+    {
+     "key": "бердянський",
+     "name": "Бердянський район",
+     "oblast": "Запорізька область",
+     "since": "2026-12-06T13:48:40.890008Z",
+     "level": "red"
+    },
+    {
+     "key": "бериславський",
+     "name": "Бериславський район",
+     "oblast": "Херсонська область",
+     "since": "2026-12-06T16:08:20.52283Z",
+     "level": "yellow"
+    }
+   ],
+   "scalarFields": {
+    "version": 1796573466,
+    "updatedAt": "2026-12-06T16:11:06.334590505Z"
+   }
+  },
+  {
+   "path": "messages",
+   "status": 200,
+   "ms": 36,
+   "contentType": "application/json",
+   "bytes": 16653,
+   "cors": "*",
+   "topLevel": [
+    "messages",
+    "updatedAt"
+   ],
+   "shape": {
+    "type": "object",
+    "fields": {
+     "messages": {
+      "type": "array",
+      "length": 120,
+      "item": {
+       "type": "object",
+       "fields": {
+        "channel": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "50/50"
+        },
+        "text": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "50/50"
+        },
+        "date": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "50/50"
+        }
+       }
+      }
+     },
+     "updatedAt": {
+      "type": "string"
+     }
+    }
+   },
+   "samples": [
+    {
+     "channel": "Північна Січ",
+     "text": "реактивний від Красне на Морівськ на Київщину.",
+     "date": "2026-12-06T16:15:06Z"
+    },
+    {
+     "channel": "@shovnebi",
+     "text": "1 тікає на північ\n1 кружляє в полі між Майське та Дерезувате",
+     "date": "2026-12-06T16:15:00Z"
+    },
+    {
+     "channel": "@cxidua",
+     "text": "🟠Ударный далее на Краснопавловку\n\n✅  Підпишись на СХІD",
+     "date": "2026-12-06T16:14:49Z"
+    }
+   ],
+   "scalarFields": {
+    "updatedAt": "2026-12-06T16:15:10.369602491Z"
+   }
+  }
+ ],
+ "ws": {
+  "url": "/stream",
+  "frames": [
+   {
+    "type": "snapshot",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "threats": {
+       "type": "array",
+       "length": 43,
+       "item": {
+        "type": "object",
+        "fields": {
+         "id": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "type": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "title": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "region": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "district": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "locality": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "lat": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "43/43"
+         },
+         "lon": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "43/43"
+         },
+         "heading": {
+          "types": [
+           "number",
+           "null"
+          ],
+          "presentIn": "43/43"
+         },
+         "confidenceLevel": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "sourceCount": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "43/43"
+         },
+         "updatedAt": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "explanationShort": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "status": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "confirmedAt": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "35/43"
+         },
+         "uncertaintyKm": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "43/43"
+         },
+         "positionQuality": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "trail": {
+          "types": [
+           "array"
+          ],
+          "presentIn": "9/43",
+          "nested": {
+           "type": "array",
+           "length": 4,
+           "item": {
+            "types": [
+             "object"
+            ]
+           }
+          }
+         },
+         "lifecycle": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "displayConfidence": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "43/43"
+         },
+         "destination": {
+          "types": [
+           "boolean"
+          ],
+          "presentIn": "22/43"
+         },
+         "count": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "4/43"
+         },
+         "presumptiveCourse": {
+          "types": [
+           "boolean"
+          ],
+          "presentIn": "21/43"
+         },
+         "regionKey": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "1/43"
+         }
+        }
+       }
+      }
+     }
+    },
+    "sample": {
+     "threats": [
+      {
+       "id": "trk_00424927",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Чернігівська область",
+       "district": "",
+       "locality": "Носівка",
+       "lat": 51.026890006078524,
+       "lon": 31.606665288954055,
+       "heading": 113.645,
+       "confidenceLevel": "medium",
+       "sourceCount": 1,
+       "updatedAt": "2026-12-06T16:10:34Z",
+       "explanationShort": "БпЛА курсом на Носівка. Підтверджень: 1.",
+       "status": "active",
+       "confirmedAt": "2026-12-06T16:10:34Z",
+       "uncertaintyKm": 4,
+       "positionQuality": "approx",
+       "trail": [
+        "{…}",
+        "{…}",
+        "{…}",
+        "{…}"
+       ],
+       "lifecycle": "uncertain",
+       "displayConfidence": "medium",
+       "destination": true
+      },
+      {
+       "id": "trk_00425057",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Харківська область",
+       "district": "",
+       "locality": "Златопіль",
+       "lat": 49.464736851210226,
+       "lon": 36.24488319795434,
+       "heading": 191.02,
+       "confidenceLevel": "medium",
+       "sourceCount": 7,
+       "count": 1,
+       "updatedAt": "2026-12-06T16:11:26Z",
+       "explanationShort": "БпЛА курсом на Златопіль. Підтверджень: 7.",
+       "status": "active",
+       "confirmedAt": "2026-12-06T16:10:34Z",
+       "uncertaintyKm": 4,
+       "positionQuality": "approx",
+       "lifecycle": "uncertain",
+       "displayConfidence": "medium",
+       "destination": true,
+       "presumptiveCourse": true
+      },
+      {
+       "id": "trk_00425077",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Київська область",
+       "district": "",
+       "locality": "Велика Димерка",
+       "lat": 50.60263442364043,
+       "lon": 30.906045532629207,
+       "heading": null,
+       "confidenceLevel": "high",
+       "sourceCount": 5,
+       "updatedAt": "2026-12-06T16:10:10Z",
+       "explanationShort": "БпЛА — Велика Димерка, Київська область. Підтверджень: 5.",
+       "status": "active",
+       "confirmedAt": "2026-12-06T16:10:10Z",
+       "uncertaintyKm": 4,
+       "positionQuality": "confirmed",
+       "trail": [
+        "{…}",
+        "{…}",
+        "{…}"
+       ],
+       "lifecycle": "confirmed",
+       "displayConfidence": "high"
+      },
+      {
+       "id": "trk_00425097",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Чернігівська область",
+       "district": "",
+       "locality": "Куликівка",
+       "lat": 51.45889498531026,
+       "lon": 31.688239689108375,
+       "heading": 197.033,
+       "confidenceLevel": "medium",
+       "sourceCount": 5,
+       "updatedAt": "2026-12-06T16:10:10Z",
+       "explanationShort": "БпЛА курсом на Куликівка. Підтверджень: 5.",
+       "status": "active",
+       "uncertaintyKm": 25,
+       "positionQuality": "approx",
+       "lifecycle": "uncertain",
+       "displayConfidence": "medium",
+       "destination": true,
+       "presumptiveCourse": true
+      },
+      {
+       "id": "trk_00425106",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Харківська область",
+       "district": "",
+       "locality": "Зміїв",
+       "lat": 49.681,
+       "lon": 36.342,
+       "heading": null,
+       "confidenceLevel": "high",
+       "sourceCount": 3,
+       "updatedAt": "2026-12-06T16:10:10Z",
+       "explanationShort": "БпЛА — Зміїв, Харківська область. Підтверджень: 3.",
+       "status": "active",
+       "confirmedAt": "2026-12-06T16:10:10Z",
+       "uncertaintyKm": 4,
+       "positionQuality": "confirmed",
+       "trail": [
+        "{…}",
+        "{…}"
+       ],
+       "lifecycle": "confirmed",
+       "displayConfidence": "high"
+      }
+     ]
+    }
+   },
+   {
+    "type": "alerts",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "version": {
+       "type": "number"
+      },
+      "updatedAt": {
+       "type": "string"
+      },
+      "raions": {
+       "type": "array",
+       "length": 45,
+       "item": {
+        "type": "object",
+        "fields": {
+         "key": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "45/45"
+         },
+         "name": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "45/45"
+         },
+         "oblast": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "45/45"
+         },
+         "since": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "45/45"
+         },
+         "level": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "45/45"
+         }
+        }
+       }
+      },
+      "oblasts": {
+       "type": "array",
+       "length": 4,
+       "item": {
+        "type": "object",
+        "fields": {
+         "key": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "4/4"
+         },
+         "name": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "4/4"
+         },
+         "oblast": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "4/4"
+         },
+         "since": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "4/4"
+         },
+         "level": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "4/4"
+         }
+        }
+       }
+      }
+     }
+    },
+    "sample": {
+     "version": 1796573466,
+     "updatedAt": "2026-12-06T16:11:06.334590505Z",
+     "raions": [
+      {
+       "key": "бахмутський",
+       "name": "Бахмутський район",
+       "oblast": "Донецька область",
+       "since": "2026-12-06T05:23:05.389252Z",
+       "level": "red"
+      },
+      {
+       "key": "бердянський",
+       "name": "Бердянський район",
+       "oblast": "Запорізька область",
+       "since": "2026-12-06T13:48:40.890008Z",
+       "level": "red"
+      },
+      {
+       "key": "бериславський",
+       "name": "Бериславський район",
+       "oblast": "Херсонська область",
+       "since": "2026-12-06T16:08:20.52283Z",
+       "level": "yellow"
+      },
+      {
+       "key": "богодухівський",
+       "name": "Богодухівський район",
+       "oblast": "Харківська область",
+       "since": "2026-12-06T15:15:55.29146Z",
+       "level": "red"
+      },
+      {
+       "key": "бориспільський",
+       "name": "Бориспільський район",
+       "oblast": "Київська область",
+       "since": "2026-12-06T13:07:39.748126Z",
+       "level": "yellow"
+      }
+     ],
+     "oblasts": [
+      {
+       "key": "автономна республіка крим",
+       "name": "Автономна Республіка Крим",
+       "oblast": "Автономна Республіка Крим",
+       "since": "2022-12-10T22:22:00Z",
+       "level": "red"
+      },
+      {
+       "key": "луганська",
+       "name": "Луганська область",
+       "oblast": "Луганська область",
+       "since": "2026-11-02T02:06:27.934655Z",
+       "level": "red"
+      },
+      {
+       "key": "м. київ",
+       "name": "м. Київ",
+       "oblast": "м. Київ",
+       "since": "2026-12-06T15:55:57.085228Z",
+       "level": "yellow"
+      },
+      {
+       "key": "севастополь",
+       "name": "Севастополь",
+       "oblast": "Автономна Республіка Крим",
+       "since": "2022-12-10T22:22:00Z",
+       "level": "red"
+      }
+     ]
+    }
+   },
+   {
+    "type": "remove",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "id": {
+       "type": "string"
+      }
+     }
+    },
+    "sample": {
+     "id": "trk_00425134"
+    }
+   },
+   {
+    "type": "heartbeat",
+    "keys": [
+     "type",
+     "ts"
+    ],
+    "shape": {
+     "type": "null"
+    },
+    "sample": {
+     "type": "heartbeat",
+     "ts": "2026-12-06T16:15:21.174Z"
+    }
+   },
+   {
+    "type": "upsert",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "id": {
+       "type": "string"
+      },
+      "type": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "district": {
+       "type": "string"
+      },
+      "locality": {
+       "type": "string"
+      },
+      "lat": {
+       "type": "number"
+      },
+      "lon": {
+       "type": "number"
+      },
+      "heading": {
+       "type": "number"
+      },
+      "confidenceLevel": {
+       "type": "string"
+      },
+      "sourceCount": {
+       "type": "number"
+      },
+      "updatedAt": {
+       "type": "string"
+      },
+      "explanationShort": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "confirmedAt": {
+       "type": "string"
+      },
+      "uncertaintyKm": {
+       "type": "number"
+      },
+      "positionQuality": {
+       "type": "string"
+      },
+      "trail": {
+       "type": "array",
+       "length": 2,
+       "item": {
+        "type": "object",
+        "fields": {
+         "lat": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "2/2"
+         },
+         "lon": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "2/2"
+         },
+         "t": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "2/2"
+         }
+        }
+       }
+      },
+      "lifecycle": {
+       "type": "string"
+      },
+      "displayConfidence": {
+       "type": "string"
+      },
+      "destination": {
+       "type": "boolean"
+      }
+     }
+    },
+    "sample": {
+     "id": "trk_00425119",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Полтавська область",
+     "district": "",
+     "locality": "Скороходове",
+     "lat": 49.84639958809003,
+     "lon": 35.08938095863131,
+     "heading": 349.485,
+     "confidenceLevel": "medium",
+     "sourceCount": 5,
+     "updatedAt": "2026-12-06T16:15:15Z",
+     "explanationShort": "БпЛА курсом на Скороходове. Підтверджень: 5.",
+     "status": "active",
+     "confirmedAt": "2026-12-06T16:15:15Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "approx",
+     "trail": [
+      {
+       "lat": 49.77400289623292,
+       "lon": 35.07417551692953,
+       "t": "2026-12-06T15:52:33Z"
+      },
+      {
+       "lat": 49.78821963372765,
+       "lon": 35.070089188695164,
+       "t": "2026-12-06T15:56:42Z"
+      }
+     ],
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true
+    }
+   },
+   {
+    "type": "upsert",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "id": {
+       "type": "string"
+      },
+      "type": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "district": {
+       "type": "string"
+      },
+      "locality": {
+       "type": "string"
+      },
+      "lat": {
+       "type": "number"
+      },
+      "lon": {
+       "type": "number"
+      },
+      "heading": {
+       "type": "null"
+      },
+      "confidenceLevel": {
+       "type": "string"
+      },
+      "sourceCount": {
+       "type": "number"
+      },
+      "updatedAt": {
+       "type": "string"
+      },
+      "explanationShort": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "confirmedAt": {
+       "type": "string"
+      },
+      "uncertaintyKm": {
+       "type": "number"
+      },
+      "positionQuality": {
+       "type": "string"
+      },
+      "lifecycle": {
+       "type": "string"
+      },
+      "displayConfidence": {
+       "type": "string"
+      }
+     }
+    },
+    "sample": {
+     "id": "trk_00425180",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Харківська область",
+     "district": "",
+     "locality": "Орілька",
+     "lat": 48.97436,
+     "lon": 36.01795,
+     "heading": null,
+     "confidenceLevel": "high",
+     "sourceCount": 5,
+     "updatedAt": "2026-12-06T16:15:15Z",
+     "explanationShort": "БпЛА — Орілька, Харківська область. Підтверджень: 5.",
+     "status": "active",
+     "confirmedAt": "2026-12-06T16:15:15Z",
+     "uncertaintyKm": 10,
+     "positionQuality": "confirmed",
+     "lifecycle": "confirmed",
+     "displayConfidence": "high"
+    }
+   }
+  ],
+  "opened": true
+ }
+}
