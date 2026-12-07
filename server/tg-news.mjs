@@ -9,6 +9,7 @@ import path from "node:path";
 import { normalizeNews } from "../js/news.js";
 import { selectNews, markNewsSent, markSkipped, cleanSent, newsMessage, channelsFor, categoryOf, levelOf, sampleItems } from "./tg-news-lib.mjs";
 import { mirrorToWhatsApp } from "./wa-mirror.mjs";
+import { waNews } from "./wa-format.mjs";
 
 const BASE = process.env.EGIDA_BASE || "/opt/egida";
 const DATA = process.env.DATA_DIR || path.join(BASE, "data-repo");
@@ -30,14 +31,14 @@ function loadChannels() {
   return ch;
 }
 
-async function send(chat, html) {
+async function send(chat, html, wa) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true }), // powiadomienia normalne (z dźwiękiem)
       signal: AbortSignal.timeout(15000),
     });
-    if (r.ok) { await mirrorToWhatsApp(chat, html); return true; } // kopia na WhatsApp (Goniec)
+    if (r.ok) { await mirrorToWhatsApp(chat, html, { wa }); return true; } // kopia na WhatsApp (Goniec)
     const body = await r.text();
     if (r.status === 429 && attempt === 0) { const ra = Number(/"retry_after":\s*(\d+)/.exec(body)?.[1] || 3); await sleep(Math.min(ra, 8) * 1000 + 200); continue; }
     throw new Error(`Telegram ${r.status}: ${body.slice(0, 160)}`);
@@ -81,9 +82,9 @@ async function main() {
   for (const r of list) {
     const chats = channelsFor(r.it, channels);
     if (!chats.length) { console.log(`brak kanału dla ${r.it.region} – pomijam: ${r.it.title.slice(0, 60)}`); markNewsSent(st, r, now); continue; }
-    const html = newsMessage(r.it, { appUrl: APP_URL });
+    const html = newsMessage(r.it, { appUrl: APP_URL }), wa = waNews(r.it);
     let ok = 0;
-    for (const c of chats) { try { if (await send(c, html)) ok++; } catch (e) { console.error(e.message); } await sleep(70); }
+    for (const c of chats) { try { if (await send(c, html, wa)) ok++; } catch (e) { console.error(e.message); } await sleep(70); }
     if (ok > 0) { markNewsSent(st, r, now); sent++; } // przy samych porażkach wpis zostaje na kolejną próbę
     writeFileSync(STATE, JSON.stringify(cleanSent(st, now)));
   }

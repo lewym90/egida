@@ -14,6 +14,7 @@ import { mergeSeen, loadSeen, saveSeen } from "./neptun-seen.mjs";
 import { fetchThreats, relayLocalUrl } from "./neptun-source.mjs";
 import { decideEarly, markEarlySent, buildEarlyMessage } from "./early-lib.mjs";
 import { mirrorToWhatsApp } from "./wa-mirror.mjs";
+import { waNeptun, waEarly } from "./wa-format.mjs";
 
 const STATE_FILE = process.env.NEPTUN_STATE || "/opt/egida/neptun-state.json";
 const HEALTH_FILE = process.env.NEPTUN_HEALTH || "/opt/egida/neptun-health.json"; // znacznik ostatniego POPRAWNEGO odczytu (czyta go strażnik)
@@ -38,14 +39,14 @@ const earlyOn = !preview && process.env.EARLY_TG !== "off";
 const readEarly = () => { try { return JSON.parse(readFileSync(EARLY_STATE, "utf8")); } catch { return { sent: {} }; } };
 const readState = () => { try { return JSON.parse(readFileSync(STATE_FILE, "utf8")); } catch { return { sent: {}, rate: {} }; } };
 
-async function sendTelegram(chat, html) {
+async function sendTelegram(chat, html, wa) {
   const r = await fetch(`${(process.env.TELEGRAM_API || "https://api.telegram.org").replace(/\/$/, "")}/bot${TOKEN}/sendMessage`, {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true }),
     signal: AbortSignal.timeout(15000),
   });
   if (!r.ok) throw new Error(`Telegram ${r.status}: ${(await r.text()).slice(0, 160)}`);
-  await mirrorToWhatsApp(chat, html, { log }); // kopia na WhatsApp (Goniec) dla wybranego województwa
+  await mirrorToWhatsApp(chat, html, { log, wa }); // kopia na WhatsApp (Goniec) dla wybranego województwa
 }
 
 const regions = await loadRegions();
@@ -87,7 +88,7 @@ async function tick() {
     const msg = buildMessage(region, items, { appUrl: APP_URL });
     if (!sendOn) { log(`[NEPTUN_TG=off] ${region}: ${items.length} obiekt(ów) – bez wysyłki`); markSent(next, region, items, now); continue; }
     if (!channels[region] || !TOKEN) { log(`${region}: brak kanału lub tokenu – pomijam`); continue; }
-    try { await sendTelegram(channels[region], msg); markSent(next, region, items, now); log(`Wysłano na ${region}: ${items.length} obiekt(ów)`); }
+    try { await sendTelegram(channels[region], msg, waNeptun(items)); markSent(next, region, items, now); log(`Wysłano na ${region}: ${items.length} obiekt(ów)`); }
     catch (e) { log(`Telegram ${region}: ${e.message}`); }
   }
   writeFileSync(STATE_FILE, JSON.stringify(next));
@@ -114,7 +115,7 @@ async function earlyTick() {
   for (const [region, items] of Object.entries(byRegion)) {
     if (!earlyOn) { log(`[EARLY_TG=off] ${region}: ${items.length} wpis(ów) – bez wysyłki`); markEarlySent(state, region, items, now); changed = true; continue; }
     if (!channels[region] || !TOKEN) { log(`${region}: brak kanału lub tokenu – wczesne ostrzeżenie pominięte`); continue; }
-    try { await sendTelegram(channels[region], buildEarlyMessage(region, items, { appUrl: APP_URL })); markEarlySent(state, region, items, now); changed = true; log(`Wczesne ostrzeżenie na ${region}: ${items.length} wpis(ów)`); }
+    try { await sendTelegram(channels[region], buildEarlyMessage(region, items, { appUrl: APP_URL }), waEarly(items)); markEarlySent(state, region, items, now); changed = true; log(`Wczesne ostrzeżenie na ${region}: ${items.length} wpis(ów)`); }
     catch (e) { log(`Telegram (wczesne) ${region}: ${e.message}`); }
   }
   // stan zapisujemy zawsze, gdy coś wysłano (albo wygasły stare wpisy) – po zapisie każdej wysyłki ponowne uruchomienie nie dubluje

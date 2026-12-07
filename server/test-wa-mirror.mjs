@@ -6,6 +6,7 @@ import path from "node:path";
 import { htmlToWhatsApp, targetChats, mirrorToWhatsApp, enabled } from "./wa-mirror.mjs";
 import { tgText } from "./tg-policy.mjs";
 import { buildEarlyMessage, EarlyState } from "./early-lib.mjs";
+import { waAlert, waNews, waNeptun, waEarly, waTime } from "./wa-format.mjs";
 
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("  ok " + name); };
 const dir = mkdtempSync(path.join(tmpdir(), "wa-"));
@@ -28,6 +29,21 @@ await t("prawdziwe wiadomości EGIDA (Alert RCB, wczesne ostrzeżenie) bez ślad
   const early = htmlToWhatsApp(buildEarlyMessage("lubelskie", E.snapshot(Date.now()).items, {}));
   assert.match(early, /\*WCZESNE OSTRZEŻENIE · NIEOFICJALNE\*/); assert.doesNotMatch(early, /<\/?[a-z]/i);
 });
+await t("układ WhatsApp: 1. wiersz = co się dzieje (pogrubione), 2. = rodzaj · źródło · godzina; bez separatorów i reklam", () => {
+  const now = Date.parse("2026-12-07T05:30:00Z");
+  const n1 = waNews({ title: "Doświetlą przejścia *dla* pieszych", source: "Radio Lublin", date: "2026-12-07T05:23:00Z", region: "lubelskie", kind: "media", url: "https://radio.lublin.pl/x/" }, { now });
+  assert.equal(n1, "🔵 *Doświetlą przejścia dla pieszych*\nInformacja · Radio Lublin · 06:23\n\n🔗 https://radio.lublin.pl/x/");
+  const r = waAlert({ type: "rcb", voivodeship: "lubelskie", title: "Alert RCB – Zagrożenie atakiem z powietrza", body: "Udaj się do schronienia.", source: "RCB", published: "2026-12-07T05:30:00Z", url: "https://www.gov.pl/web/rcb/a" }, "danger", { now });
+  assert.equal(r.split("\n")[0], "🔴 *Zagrożenie atakiem z powietrza*"); assert.equal(r.split("\n")[1], "Zagrożenie · Alert RCB · 06:30");
+  assert.match(r, /dzwoń 112/); assert.doesNotMatch(r, /──|Śledź w aplikacji|nieoficjalna aplikacja/);
+  const c = waAlert({ type: "rcb", voivodeship: "all", title: "Odwołanie zagrożenia", source: "RCB", published: "2026-12-06T05:30:00Z" }, "cancel", { now });
+  assert.equal(c, "✅ *Odwołanie zagrożenia*\nOdwołanie · Alert RCB · cała Polska · 06.12, 06:30", "bez wezwania do działania, data przy starszych");
+  const ne = waNeptun([{ t: { type: "missile", locality: "Łuck", headingDeg: 270, speedKmh: 750 }, ap: { level: 50, distKm: 38, etaMin: 3 } }], { now });
+  assert.match(ne, /^🟠 \*Obiekt tuż przy granicy, leci w jej stronę\*\nNieoficjalne · NEPTUN · 06:30/); assert.match(ne, /• \*Rakieta\* \(Łuck\): 38 km od granicy, leci na zachód, ok\. 750 km\/h, przy granicy za ok\. 3 min/);
+  const e = waEarly([{ at: "2026-12-07T05:29:00Z", oblasts: ["lviv"], weapon: "rakieta", official: true, west: true }], { now });
+  assert.match(e, /• 06:29 – obwód lwowski: rakieta, kurs na zachód/); assert.match(e, /To nie jest alarm dla Polski/);
+  assert.equal(waTime("bzdura"), "");
+});
 await t("czaty województwa: z channels.json i z env (TELEGRAM_CHANNELS, TELEGRAM_REGIONS, TELEGRAM_PRIVATE)", () => {
   assert.deepEqual([...targetChats(env)], ["-1001111111"]);
   const e2 = { ...env, TELEGRAM_CHANNELS: '{"lubelskie":"@lub_kanal"}', TELEGRAM_REGIONS: "lubelskie", TELEGRAM_PRIVATE: '{"lubelskie":{"chat":"-1003333333"}}' };
@@ -39,7 +55,8 @@ await t("kopia tylko dla czatu lubelskiego, z kluczem kanału; inne województwa
   assert.equal(await mirrorToWhatsApp("-1001111111", "<b>A</b>", { env, fetchImpl: fake(), log: quiet }), true);
   assert.equal(await mirrorToWhatsApp("-1002222222", "<b>B</b>", { env, fetchImpl: fake(), log: quiet }), false);
   assert.equal(await mirrorToWhatsApp("123456789", "<b>C</b>", { env, fetchImpl: fake(), log: quiet }), false);
-  assert.equal(calls.length, 1); assert.equal(calls[0].url, "http://goniec.test/api/wyslij"); assert.equal(calls[0].auth, "Bearer gon_X"); assert.deepEqual(calls[0].body, { tekst: "*A*" });
+  assert.equal(await mirrorToWhatsApp("-1001111111", "<b>X</b>", { env, fetchImpl: fake(), log: quiet, wa: "🔵 *Gotowa treść*" }), true);
+  assert.equal(calls.length, 2); assert.deepEqual(calls[1].body, { tekst: "🔵 *Gotowa treść*" }, "osobna treść WhatsApp ma pierwszeństwo przed HTML"); assert.equal(calls[0].url, "http://goniec.test/api/wyslij"); assert.equal(calls[0].auth, "Bearer gon_X"); assert.deepEqual(calls[0].body, { tekst: "*A*" });
 });
 await t("wyłączone: brak klucza, WHATSAPP=off albo plik whatsapp.off – bez wysyłki", async () => {
   calls.length = 0;

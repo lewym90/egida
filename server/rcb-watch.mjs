@@ -17,6 +17,7 @@ import { RCB_LIST_URL, RCB_ORIGIN, parseList, parseAlertPage, toItems, isAirTopi
 import { robotsAllows } from "./alarm-lib.mjs";
 import { selectForTelegram, tgText } from "./tg-policy.mjs";
 import { mirrorToWhatsApp } from "./wa-mirror.mjs";
+import { waAlert } from "./wa-format.mjs";
 
 const T0 = Date.now();
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -70,7 +71,7 @@ function loadChannels() {
   return ch;
 }
 /** Wysyłka z ponowieniem (sieć, 5xx, 429). Zwraca "ok" | "retry" (spróbuj w następnym przebiegu) | "permanent" (np. 400/403 – kanał nie istnieje). */
-async function sendTelegram(chat, html) {
+async function sendTelegram(chat, html, wa) {
   for (let attempt = 0; attempt < 3; attempt++) {
     if (attempt && left() < 6000) return "retry";
     try {
@@ -79,7 +80,7 @@ async function sendTelegram(chat, html) {
         body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true }),
         signal: AbortSignal.timeout(Math.max(3000, Math.min(10000, left() - 1000))),
       });
-      if (r.ok) { await mirrorToWhatsApp(chat, html, { log }); return "ok"; } // kopia na WhatsApp (Goniec)
+      if (r.ok) { await mirrorToWhatsApp(chat, html, { log, wa }); return "ok"; } // kopia na WhatsApp (Goniec)
       const body = await r.text();
       if (r.status === 429) { const wait = Number(/retry_after"?\s*:\s*(\d+)/.exec(body)?.[1]) || 3; if (wait * 1000 > left() - 3000) return "retry"; await sleep(wait * 1000 + 300); continue; }
       if (r.status >= 500) { await sleep(1500 * (attempt + 1)); continue; }
@@ -206,7 +207,7 @@ async function main() {
         const k = `${a.id}>${c}`;
         if (state.sentTo[k]) continue;
         if (left() < 5000) { pending = true; break; }
-        const r = await sendTelegram(c, tgText(a, level, { appUrl: APP_URL }));
+        const r = await sendTelegram(c, tgText(a, level, { appUrl: APP_URL }), waAlert(a, level));
         if (r === "retry") { pending = true; log(`Telegram (${a.voivodeship}): nie wysłano – spróbuję w następnym przebiegu`); continue; }
         state.sentTo[k] = now; // „ok” albo trwały błąd kanału (nie ponawiamy w nieskończoność)
         if (r === "ok") { sentN++; log(`Wysłano ${level} na ${a.voivodeship}: ${a.title}`); if (level === "danger" || level === "important") state.danger[a.voivodeship] = now; }

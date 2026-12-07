@@ -8,6 +8,7 @@ import { fetchRso, parseRso, findItems } from "./rso.mjs";
 import { XMLParser } from "fast-xml-parser";
 import { selectForTelegram, tgText } from "./tg-policy.mjs";
 import { mirrorToWhatsApp } from "./wa-mirror.mjs";
+import { waAlert } from "./wa-format.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = process.env.ALERTS_OUT || path.join(here, "..", "data", "alerts.json");
@@ -49,14 +50,14 @@ const TG_TYPES = new Set((process.env.TELEGRAM_TYPES || "rcb,pogoda,woda").split
 const readJson = async (f, d) => { try { return JSON.parse(await readFile(f, "utf8")); } catch { return d; } };
 const escHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-async function sendTelegram(channel, html) {
+async function sendTelegram(channel, html, wa) {
   const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: channel, text: html, parse_mode: "HTML", disable_web_page_preview: true }),
     signal: AbortSignal.timeout(15000),
   });
   if (!r.ok) throw new Error(`Telegram ${r.status}: ${(await r.text()).slice(0, 200)}`);
-  await mirrorToWhatsApp(channel, html); // kopia na WhatsApp (Goniec) dla wybranego województwa
+  await mirrorToWhatsApp(channel, html, { wa }); // kopia na WhatsApp (Goniec) dla wybranego województwa
 }
 async function main() {
   if (process.argv.includes("--dump")) {
@@ -138,7 +139,7 @@ async function main() {
     const ch = a.voivodeship === "all" ? Object.values(TG_CHANNELS) : [TG_CHANNELS[a.voivodeship]].filter(Boolean);
     // Zapamiętujemy też ostrzeżenie „atak na Ukrainie – sytuacja monitorowana”, żeby po nim poszło zakończenie ataku.
     if (level === "danger" || a.kind === "monitoring") state.danger[a.voivodeship] = Date.now();
-    for (const c of ch) { try { await sendTelegram(c, tgText(a, level, { appUrl: APP_URL })); await new Promise((r) => setTimeout(r, 1100)); } catch (e) { console.error("Telegram:", e.message); } }
+    for (const c of ch) { try { await sendTelegram(c, tgText(a, level, { appUrl: APP_URL }), waAlert(a, level)); await new Promise((r) => setTimeout(r, 1100)); } catch (e) { console.error("Telegram:", e.message); } }
   }
   for (const [k, t] of Object.entries(state.danger)) if (Date.now() - t > 48 * 36e5) delete state.danger[k];
   const keep = Date.now() - 14 * 864e5;

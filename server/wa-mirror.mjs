@@ -80,7 +80,8 @@ export async function mirrorToWhatsApp(chat, html, opts = {}) {
   const env = opts.env || process.env;
   try {
     if (!enabled(env) || !targetChats(env).has(String(chat))) return false;
-    return await sendWhatsApp(htmlToWhatsApp(html), { ...opts, env });
+    // opts.wa: osobna, czytelna treść dla WhatsAppa (wa-format.mjs); bez niej – przeróbka HTML z Telegrama
+    return await sendWhatsApp(opts.wa ? String(opts.wa).slice(0, 4000) : htmlToWhatsApp(html), { ...opts, env });
   } catch (e) { (opts.log || console.log)(`WhatsApp (Goniec): ${e.message}`); return false; }
 }
 

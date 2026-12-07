@@ -146,9 +146,9 @@ t("treść Telegram: nieoficjalne, nie alarm, źródło, oryginalny tekst bez ws
   t("obserwator: wczesne ostrzeżenie z przekaźnika → Telegram tylko do lubelskiego (Wołyń), raz", () => {
     assert.equal(sent.length, 1, out); assert.equal(sent[0].chat_id, "-1001234567"); assert.match(sent[0].text, /WCZESNE OSTRZEŻENIE/);
   });
-  t("WhatsApp (Goniec): ta sama wiadomość dla lubelskiego, z kluczem kanału, formatowanie WhatsApp zamiast HTML", () => {
+  t("WhatsApp (Goniec): ta sama wiadomość dla lubelskiego, z kluczem kanału, osobny czytelny układ WhatsApp (wa-format)", () => {
     assert.equal(wa.length, 1, out); assert.equal(wa[0].auth, "Bearer gon_TEST");
-    assert.match(wa[0].tekst, /\*WCZESNE OSTRZEŻENIE · NIEOFICJALNE\*/); assert.doesNotMatch(wa[0].tekst, /<b>|&lt;|&amp;/);
+    assert.match(wa[0].tekst, /^🟡 \*Rakiety przy granicy z Polską\*\nWczesne ostrzeżenie · nieoficjalne · Siły Powietrzne Ukrainy/); assert.doesNotMatch(wa[0].tekst, /<b>|&lt;|&amp;/);
   });
   out = await run();
   t("obserwator: kolejny przebieg nie wysyła tego samego drugi raz (stan w pliku) – ani na Telegram, ani na WhatsApp", () => { assert.equal(sent.length, 1, out); assert.equal(wa.length, 1, out); });
