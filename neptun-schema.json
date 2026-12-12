@@ -1,0 +1,1206 @@
+{
+ "generatedAt": "2026-12-12T17:46:23.265Z",
+ "note": "Raport o strukturze danych NEPTUN (neptun.in.ua). Próbki ucięte, tylko do diagnostyki formatu.",
+ "rest": [
+  {
+   "path": "threats",
+   "status": 200,
+   "ms": 496,
+   "contentType": "application/json",
+   "bytes": 3704,
+   "cors": "*",
+   "enums": {
+    "type": {
+     "uav": 7
+    },
+    "status": {
+     "active": 7
+    },
+    "lifecycle": {
+     "uncertain": 5,
+     "confirmed": 1,
+     "created": 1
+    },
+    "positionQuality": {
+     "approx": 5,
+     "confirmed": 2
+    },
+    "confidenceLevel": {
+     "medium": 6,
+     "high": 1
+    },
+    "displayConfidence": {
+     "medium": 6,
+     "high": 1
+    }
+   },
+   "withTrail": [
+    {
+     "id": "trk_00441679",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Дніпропетровська область",
+     "district": "",
+     "locality": "Божедарівка",
+     "lat": 48.35685585792749,
+     "lon": 34.1113264342646,
+     "heading": 88.131,
+     "confidenceLevel": "high",
+     "sourceCount": 1,
+     "updatedAt": "2026-12-12T17:38:31Z",
+     "explanationShort": "БпЛА — Божедарівка, Дніпропетровська область. Підтверджень: 1.",
+     "status": "active",
+     "confirmedAt": "2026-12-12T17:38:31Z",
+     "uncertaintyKm": 10,
+     "positionQuality": "confirmed",
+     "trail": [
+      {
+       "lat": 48.34518,
+       "lon": 33.49743,
+       "t": "2026-12-12T17:15:34Z"
+      },
+      {
+       "lat": 48.35685585792749,
+       "lon": 34.1113264342646,
+       "t": "2026-12-12T17:38:31Z"
+      }
+     ],
+     "lifecycle": "confirmed",
+     "displayConfidence": "high"
+    }
+   ],
+   "withCount": [],
+   "areaOnly": [],
+   "stale": [],
+   "topLevel": [
+    "epoch",
+    "seq",
+    "serverTime",
+    "threats"
+   ],
+   "shape": {
+    "type": "object",
+    "fields": {
+     "epoch": {
+      "type": "string"
+     },
+     "seq": {
+      "type": "number"
+     },
+     "serverTime": {
+      "type": "string"
+     },
+     "threats": {
+      "type": "array",
+      "length": 7,
+      "item": {
+       "type": "object",
+       "fields": {
+        "id": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "type": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "title": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "region": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "district": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "locality": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "lat": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "7/7"
+        },
+        "lon": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "7/7"
+        },
+        "heading": {
+         "types": [
+          "number",
+          "null"
+         ],
+         "presentIn": "7/7"
+        },
+        "confidenceLevel": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "sourceCount": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "7/7"
+        },
+        "updatedAt": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "explanationShort": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "status": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "confirmedAt": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "6/7"
+        },
+        "uncertaintyKm": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "7/7"
+        },
+        "positionQuality": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "lifecycle": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "displayConfidence": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "7/7"
+        },
+        "destination": {
+         "types": [
+          "boolean"
+         ],
+         "presentIn": "4/7"
+        },
+        "presumptiveCourse": {
+         "types": [
+          "boolean"
+         ],
+         "presentIn": "4/7"
+        },
+        "trail": {
+         "types": [
+          "array"
+         ],
+         "presentIn": "1/7",
+         "nested": {
+          "type": "array",
+          "length": 2,
+          "item": {
+           "types": [
+            "object"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "samples": [
+    {
+     "id": "trk_00441519",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Запорізька область",
+     "district": "",
+     "locality": "Запоріжжя",
+     "lat": 47.749563616860854,
+     "lon": 35.17105457306882,
+     "heading": 341.032,
+     "confidenceLevel": "medium",
+     "sourceCount": 10,
+     "updatedAt": "2026-12-12T17:45:53Z",
+     "explanationShort": "БпЛА курсом на Запоріжжя. Підтверджень: 10.",
+     "status": "active",
+     "confirmedAt": "2026-12-12T17:45:53Z",
+     "uncertaintyKm": 10,
+     "positionQuality": "approx",
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true,
+     "presumptiveCourse": true
+    },
+    {
+     "id": "trk_00441674",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Житомирська область",
+     "district": "",
+     "locality": "Народичі",
+     "lat": 51.23810483648449,
+     "lon": 29.215633229795685,
+     "heading": 247.103,
+     "confidenceLevel": "medium",
+     "sourceCount": 2,
+     "updatedAt": "2026-12-12T17:38:31Z",
+     "explanationShort": "БпЛА курсом на Народичі. Підтверджень: 2.",
+     "status": "active",
+     "confirmedAt": "2026-12-12T17:38:31Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "approx",
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true,
+     "presumptiveCourse": true
+    },
+    {
+     "id": "trk_00441679",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Дніпропетровська область",
+     "district": "",
+     "locality": "Божедарівка",
+     "lat": 48.35685585792749,
+     "lon": 34.1113264342646,
+     "heading": 88.131,
+     "confidenceLevel": "high",
+     "sourceCount": 1,
+     "updatedAt": "2026-12-12T17:38:31Z",
+     "explanationShort": "БпЛА — Божедарівка, Дніпропетровська область. Підтверджень: 1.",
+     "status": "active",
+     "confirmedAt": "2026-12-12T17:38:31Z",
+     "uncertaintyKm": 10,
+     "positionQuality": "confirmed",
+     "trail": [
+      {
+       "lat": 48.34518,
+       "lon": 33.49743,
+       "t": "2026-12-12T17:15:34Z"
+      },
+      {
+       "lat": 48.35685585792749,
+       "lon": 34.1113264342646,
+       "t": "2026-12-12T17:38:31Z"
+      }
+     ],
+     "lifecycle": "confirmed",
+     "displayConfidence": "high"
+    }
+   ],
+   "scalarFields": {
+    "epoch": "rt-821130a1",
+    "seq": 295733,
+    "serverTime": "2026-12-12T17:46:21.733Z"
+   }
+  },
+  {
+   "path": "alerts",
+   "status": 200,
+   "ms": 58,
+   "contentType": "application/json",
+   "bytes": 3266,
+   "cors": "*",
+   "topLevel": [
+    "version",
+    "updatedAt",
+    "raions",
+    "oblasts"
+   ],
+   "shape": {
+    "type": "object",
+    "fields": {
+     "version": {
+      "type": "number"
+     },
+     "updatedAt": {
+      "type": "string"
+     },
+     "raions": {
+      "type": "array",
+      "length": 20,
+      "item": {
+       "type": "object",
+       "fields": {
+        "key": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "20/20"
+        },
+        "name": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "20/20"
+        },
+        "oblast": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "20/20"
+        },
+        "since": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "20/20"
+        },
+        "level": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "20/20"
+        }
+       }
+      }
+     },
+     "oblasts": {
+      "type": "array",
+      "length": 3,
+      "item": {
+       "type": "object",
+       "fields": {
+        "key": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        },
+        "name": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        },
+        "oblast": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        },
+        "since": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        },
+        "level": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        }
+       }
+      }
+     }
+    }
+   },
+   "samples": [
+    {
+     "key": "бердянський",
+     "name": "Бердянський район",
+     "oblast": "Запорізька область",
+     "since": "2026-12-12T07:19:05.069142Z",
+     "level": "red"
+    },
+    {
+     "key": "василівський",
+     "name": "Василівський район",
+     "oblast": "Запорізька область",
+     "since": "2026-12-12T07:19:04.658173Z",
+     "level": "red"
+    },
+    {
+     "key": "вишгородський",
+     "name": "Вишгородський район",
+     "oblast": "Київська область",
+     "since": "2026-12-12T10:54:46.030416Z",
+     "level": "yellow"
+    }
+   ],
+   "scalarFields": {
+    "version": 1797097536,
+    "updatedAt": "2026-12-12T17:45:36.32618477Z"
+   }
+  },
+  {
+   "path": "messages",
+   "status": 200,
+   "ms": 63,
+   "contentType": "application/json",
+   "bytes": 17395,
+   "cors": "*",
+   "topLevel": [
+    "messages",
+    "updatedAt"
+   ],
+   "shape": {
+    "type": "object",
+    "fields": {
+     "messages": {
+      "type": "array",
+      "length": 120,
+      "item": {
+       "type": "object",
+       "fields": {
+        "channel": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "50/50"
+        },
+        "text": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "50/50"
+        },
+        "date": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "50/50"
+        }
+       }
+      }
+     },
+     "updatedAt": {
+      "type": "string"
+     }
+    }
+   },
+   "samples": [
+    {
+     "channel": "@cxidua",
+     "text": "Мы понимаем, что когда нет информации о ситуации, то паника берет вверх, поэтому действительно стараемся с вами быть круглосуточно, хоть это и порой достаточно …",
+     "date": "2026-12-12T17:46:15Z"
+    },
+    {
+     "channel": "@nikalert",
+     "text": "🗞 ‼️трамп хоче домогтися завершення війни в Україні до 3 січня 2027 року, поки демократи не перебрали контроль над Конгресом США, — FT\n\nПісля приходу демократі…",
+     "date": "2026-12-12T17:46:07Z"
+    },
+    {
+     "channel": "@krop_vanek",
+     "text": "Ще реактивний від Жовті Води",
+     "date": "2026-12-12T17:46:04Z"
+    }
+   ],
+   "scalarFields": {
+    "updatedAt": "2026-12-12T17:46:16.215373041Z"
+   }
+  }
+ ],
+ "ws": {
+  "url": "/stream",
+  "frames": [
+   {
+    "type": "snapshot",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "threats": {
+       "type": "array",
+       "length": 7,
+       "item": {
+        "type": "object",
+        "fields": {
+         "id": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "type": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "title": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "region": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "district": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "locality": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "lat": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "7/7"
+         },
+         "lon": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "7/7"
+         },
+         "heading": {
+          "types": [
+           "number",
+           "null"
+          ],
+          "presentIn": "7/7"
+         },
+         "confidenceLevel": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "sourceCount": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "7/7"
+         },
+         "updatedAt": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "explanationShort": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "status": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "confirmedAt": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "6/7"
+         },
+         "uncertaintyKm": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "7/7"
+         },
+         "positionQuality": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "lifecycle": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "displayConfidence": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "7/7"
+         },
+         "destination": {
+          "types": [
+           "boolean"
+          ],
+          "presentIn": "4/7"
+         },
+         "presumptiveCourse": {
+          "types": [
+           "boolean"
+          ],
+          "presentIn": "4/7"
+         },
+         "trail": {
+          "types": [
+           "array"
+          ],
+          "presentIn": "1/7",
+          "nested": {
+           "type": "array",
+           "length": 2,
+           "item": {
+            "types": [
+             "object"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "sample": {
+     "threats": [
+      {
+       "id": "trk_00441519",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Запорізька область",
+       "district": "",
+       "locality": "Запоріжжя",
+       "lat": 47.749563616860854,
+       "lon": 35.17105457306882,
+       "heading": 341.032,
+       "confidenceLevel": "medium",
+       "sourceCount": 10,
+       "updatedAt": "2026-12-12T17:45:53Z",
+       "explanationShort": "БпЛА курсом на Запоріжжя. Підтверджень: 10.",
+       "status": "active",
+       "confirmedAt": "2026-12-12T17:45:53Z",
+       "uncertaintyKm": 10,
+       "positionQuality": "approx",
+       "lifecycle": "uncertain",
+       "displayConfidence": "medium",
+       "destination": true,
+       "presumptiveCourse": true
+      },
+      {
+       "id": "trk_00441674",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Житомирська область",
+       "district": "",
+       "locality": "Народичі",
+       "lat": 51.23810483648449,
+       "lon": 29.215633229795685,
+       "heading": 247.103,
+       "confidenceLevel": "medium",
+       "sourceCount": 2,
+       "updatedAt": "2026-12-12T17:38:31Z",
+       "explanationShort": "БпЛА курсом на Народичі. Підтверджень: 2.",
+       "status": "active",
+       "confirmedAt": "2026-12-12T17:38:31Z",
+       "uncertaintyKm": 4,
+       "positionQuality": "approx",
+       "lifecycle": "uncertain",
+       "displayConfidence": "medium",
+       "destination": true,
+       "presumptiveCourse": true
+      },
+      {
+       "id": "trk_00441679",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Дніпропетровська область",
+       "district": "",
+       "locality": "Божедарівка",
+       "lat": 48.35685585792749,
+       "lon": 34.1113264342646,
+       "heading": 88.131,
+       "confidenceLevel": "high",
+       "sourceCount": 1,
+       "updatedAt": "2026-12-12T17:38:31Z",
+       "explanationShort": "БпЛА — Божедарівка, Дніпропетровська область. Підтверджень: 1.",
+       "status": "active",
+       "confirmedAt": "2026-12-12T17:38:31Z",
+       "uncertaintyKm": 10,
+       "positionQuality": "confirmed",
+       "trail": [
+        "{…}",
+        "{…}"
+       ],
+       "lifecycle": "confirmed",
+       "displayConfidence": "high"
+      },
+      {
+       "id": "trk_00441704",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "",
+       "district": "",
+       "locality": "Петропіль",
+       "lat": 48.01434,
+       "lon": 34.94933,
+       "heading": null,
+       "confidenceLevel": "medium",
+       "sourceCount": 4,
+       "updatedAt": "2026-12-12T17:44:01Z",
+       "explanationShort": "БпЛА — Петропіль. Підтверджень: 4.",
+       "status": "active",
+       "uncertaintyKm": 25,
+       "positionQuality": "approx",
+       "lifecycle": "uncertain",
+       "displayConfidence": "medium"
+      },
+      {
+       "id": "trk_00441716",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Житомирська область",
+       "district": "",
+       "locality": "Овруч",
+       "lat": 51.35511074437387,
+       "lon": 28.938610369174913,
+       "heading": 252.107,
+       "confidenceLevel": "medium",
+       "sourceCount": 2,
+       "updatedAt": "2026-12-12T17:38:31Z",
+       "explanationShort": "БпЛА курсом на Овруч. Підтверджень: 2.",
+       "status": "active",
+       "confirmedAt": "2026-12-12T17:38:31Z",
+       "uncertaintyKm": 4,
+       "positionQuality": "approx",
+       "lifecycle": "uncertain",
+       "displayConfidence": "medium",
+       "destination": true,
+       "presumptiveCourse": true
+      }
+     ]
+    }
+   },
+   {
+    "type": "alerts",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "version": {
+       "type": "number"
+      },
+      "updatedAt": {
+       "type": "string"
+      },
+      "raions": {
+       "type": "array",
+       "length": 20,
+       "item": {
+        "type": "object",
+        "fields": {
+         "key": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "20/20"
+         },
+         "name": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "20/20"
+         },
+         "oblast": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "20/20"
+         },
+         "since": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "20/20"
+         },
+         "level": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "20/20"
+         }
+        }
+       }
+      },
+      "oblasts": {
+       "type": "array",
+       "length": 3,
+       "item": {
+        "type": "object",
+        "fields": {
+         "key": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         },
+         "name": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         },
+         "oblast": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         },
+         "since": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         },
+         "level": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         }
+        }
+       }
+      }
+     }
+    },
+    "sample": {
+     "version": 1797097536,
+     "updatedAt": "2026-12-12T17:45:36.32618477Z",
+     "raions": [
+      {
+       "key": "бердянський",
+       "name": "Бердянський район",
+       "oblast": "Запорізька область",
+       "since": "2026-12-12T07:19:05.069142Z",
+       "level": "red"
+      },
+      {
+       "key": "василівський",
+       "name": "Василівський район",
+       "oblast": "Запорізька область",
+       "since": "2026-12-12T07:19:04.658173Z",
+       "level": "red"
+      },
+      {
+       "key": "вишгородський",
+       "name": "Вишгородський район",
+       "oblast": "Київська область",
+       "since": "2026-12-12T10:54:46.030416Z",
+       "level": "yellow"
+      },
+      {
+       "key": "голованівський",
+       "name": "Голованівський район",
+       "oblast": "Кіровоградська область",
+       "since": "2026-12-12T15:55:33.249719Z",
+       "level": "yellow"
+      },
+      {
+       "key": "дніпровський",
+       "name": "Дніпровський район",
+       "oblast": "Дніпропетровська область",
+       "since": "2026-12-12T17:44:50.75969Z",
+       "level": "red"
+      }
+     ],
+     "oblasts": [
+      {
+       "key": "автономна республіка крим",
+       "name": "Автономна Республіка Крим",
+       "oblast": "Автономна Республіка Крим",
+       "since": "2022-12-10T22:22:00Z",
+       "level": "red"
+      },
+      {
+       "key": "луганська",
+       "name": "Луганська область",
+       "oblast": "Луганська область",
+       "since": "2026-11-02T02:06:27.934655Z",
+       "level": "red"
+      },
+      {
+       "key": "севастополь",
+       "name": "Севастополь",
+       "oblast": "Автономна Республіка Крим",
+       "since": "2022-12-10T22:22:00Z",
+       "level": "red"
+      }
+     ]
+    }
+   },
+   {
+    "type": "heartbeat",
+    "keys": [
+     "type",
+     "ts"
+    ],
+    "shape": {
+     "type": "null"
+    },
+    "sample": {
+     "type": "heartbeat",
+     "ts": "2026-12-12T17:46:27.102Z"
+    }
+   },
+   {
+    "type": "upsert",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "id": {
+       "type": "string"
+      },
+      "type": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "district": {
+       "type": "string"
+      },
+      "locality": {
+       "type": "string"
+      },
+      "lat": {
+       "type": "number"
+      },
+      "lon": {
+       "type": "number"
+      },
+      "heading": {
+       "type": "number"
+      },
+      "confidenceLevel": {
+       "type": "string"
+      },
+      "sourceCount": {
+       "type": "number"
+      },
+      "updatedAt": {
+       "type": "string"
+      },
+      "explanationShort": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "confirmedAt": {
+       "type": "string"
+      },
+      "uncertaintyKm": {
+       "type": "number"
+      },
+      "positionQuality": {
+       "type": "string"
+      },
+      "lifecycle": {
+       "type": "string"
+      },
+      "displayConfidence": {
+       "type": "string"
+      },
+      "destination": {
+       "type": "boolean"
+      },
+      "presumptiveCourse": {
+       "type": "boolean"
+      }
+     }
+    },
+    "sample": {
+     "id": "trk_00441702",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Житомирська область",
+     "district": "",
+     "locality": "Олевськ",
+     "lat": 51.249527424312056,
+     "lon": 27.790391933603747,
+     "heading": 254.108,
+     "confidenceLevel": "medium",
+     "sourceCount": 3,
+     "updatedAt": "2026-12-12T17:46:26Z",
+     "explanationShort": "БпЛА курсом на Олевськ. Підтверджень: 3.",
+     "status": "active",
+     "confirmedAt": "2026-12-12T17:46:26Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "approx",
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true,
+     "presumptiveCourse": true
+    }
+   },
+   {
+    "type": "upsert",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "id": {
+       "type": "string"
+      },
+      "type": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "district": {
+       "type": "string"
+      },
+      "locality": {
+       "type": "string"
+      },
+      "lat": {
+       "type": "number"
+      },
+      "lon": {
+       "type": "number"
+      },
+      "heading": {
+       "type": "number"
+      },
+      "confidenceLevel": {
+       "type": "string"
+      },
+      "sourceCount": {
+       "type": "number"
+      },
+      "updatedAt": {
+       "type": "string"
+      },
+      "explanationShort": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "confirmedAt": {
+       "type": "string"
+      },
+      "uncertaintyKm": {
+       "type": "number"
+      },
+      "positionQuality": {
+       "type": "string"
+      },
+      "lifecycle": {
+       "type": "string"
+      },
+      "displayConfidence": {
+       "type": "string"
+      },
+      "destination": {
+       "type": "boolean"
+      },
+      "presumptiveCourse": {
+       "type": "boolean"
+      }
+     }
+    },
+    "sample": {
+     "id": "trk_00441722",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Київська область",
+     "district": "",
+     "locality": "Красятичі",
+     "lat": 51.12261419553682,
+     "lon": 29.771807202566666,
+     "heading": 239.096,
+     "confidenceLevel": "medium",
+     "sourceCount": 1,
+     "updatedAt": "2026-12-12T17:46:26Z",
+     "explanationShort": "БпЛА курсом на Красятичі. Підтверджень: 1.",
+     "status": "active",
+     "confirmedAt": "2026-12-12T17:46:26Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "approx",
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true,
+     "presumptiveCourse": true
+    }
+   },
+   {
+    "type": "heartbeat",
+    "keys": [
+     "type",
+     "ts"
+    ],
+    "shape": {
+     "type": "null"
+    },
+    "sample": {
+     "type": "heartbeat",
+     "ts": "2026-12-12T17:46:41.102Z"
+    }
+   }
+  ],
+  "opened": true
+ }
+}
