@@ -1,0 +1,1531 @@
+{
+ "generatedAt": "2026-12-26T09:55:10.978Z",
+ "note": "Raport o strukturze danych NEPTUN (neptun.in.ua). Próbki ucięte, tylko do diagnostyki formatu.",
+ "rest": [
+  {
+   "path": "threats",
+   "status": 200,
+   "ms": 107,
+   "contentType": "application/json",
+   "bytes": 7405,
+   "cors": "*",
+   "enums": {
+    "type": {
+     "uav": 12
+    },
+    "status": {
+     "active": 12
+    },
+    "lifecycle": {
+     "uncertain": 9,
+     "confirmed": 2,
+     "tracking": 1
+    },
+    "positionQuality": {
+     "approx": 9,
+     "confirmed": 3
+    },
+    "confidenceLevel": {
+     "medium": 11,
+     "high": 1
+    },
+    "displayConfidence": {
+     "medium": 11,
+     "high": 1
+    }
+   },
+   "withTrail": [
+    {
+     "id": "trk_00473051",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Харківська область",
+     "district": "",
+     "locality": "Великий Бурлук",
+     "lat": 50.11954515407805,
+     "lon": 37.28199852071137,
+     "heading": 128.916,
+     "confidenceLevel": "medium",
+     "sourceCount": 3,
+     "count": 1,
+     "updatedAt": "2026-12-26T09:48:43Z",
+     "explanationShort": "БпЛА курсом на Великий Бурлук. Підтверджень: 3.",
+     "status": "active",
+     "confirmedAt": "2026-12-26T09:48:43Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "approx",
+     "trail": [
+      {
+       "lat": 50.291,
+       "lon": 36.945,
+       "t": "2026-12-26T09:09:29Z"
+      },
+      {
+       "lat": 50.16273,
+       "lon": 37.34524,
+       "t": "2026-12-26T09:41:15Z"
+      },
+      {
+       "lat": 50.063,
+       "lon": 37.391,
+       "t": "2026-12-26T09:45:04Z"
+      }
+     ],
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true,
+     "presumptiveCourse": true
+    },
+    {
+     "id": "trk_00473068",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Харківська область",
+     "district": "",
+     "locality": "Дворічна",
+     "lat": 49.76643041720583,
+     "lon": 37.639746538728396,
+     "heading": 111.082,
+     "confidenceLevel": "medium",
+     "sourceCount": 5,
+     "count": 1,
+     "updatedAt": "2026-12-26T09:48:43Z",
+     "explanationShort": "БпЛА курсом на Дворічна. Підтверджень: 5.",
+     "status": "active",
+     "confirmedAt": "2026-12-26T09:48:43Z",
+     "uncertaintyKm": 25,
+     "positionQuality": "approx",
+     "trail": [
+      {
+       "lat": 49.708,
+       "lon": 37.166,
+       "t": "2026-12-26T09:10:55Z"
+      },
+      {
+       "lat": 49.81667,
+       "lon": 36.73333,
+       "t": "2026-12-26T09:39:22Z"
+      },
+      {
+       "lat": 49.708,
+       "lon": 37.166,
+       "t": "2026-12-26T09:41:15Z"
+      },
+      {
+       "lat": 49.85099,
+       "lon": 37.68482,
+       "t": "2026-12-26T09:46:49Z"
+      }
+     ],
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true
+    }
+   ],
+   "withCount": [
+    {
+     "id": "trk_00473126",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Рівненська область",
+     "district": "",
+     "locality": "Рівне",
+     "lat": 50.653515196316526,
+     "lon": 26.383118248612444,
+     "heading": 248.102,
+     "confidenceLevel": "medium",
+     "sourceCount": 1,
+     "count": 2,
+     "updatedAt": "2026-12-26T09:53:31Z",
+     "explanationShort": "БпЛА курсом на Рівне. Підтверджень: 1.",
+     "status": "active",
+     "confirmedAt": "2026-12-26T09:53:31Z",
+     "uncertaintyKm": 10,
+     "positionQuality": "approx",
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true,
+     "presumptiveCourse": true
+    }
+   ],
+   "areaOnly": [
+    {
+     "id": "trk_00473116",
+     "type": "uav",
+     "title": "БпЛА — по області",
+     "region": "Хмельницька область",
+     "district": "",
+     "locality": "Хмельницька область",
+     "lat": 49.54570845330723,
+     "lon": 26.946328054474716,
+     "heading": null,
+     "confidenceLevel": "medium",
+     "sourceCount": 3,
+     "updatedAt": "2026-12-26T09:50:03Z",
+     "explanationShort": "БпЛА — Хмельницька область: попередження по області, точка невідома. Підтверджень: 3.",
+     "status": "active",
+     "uncertaintyKm": 70,
+     "positionQuality": "approx",
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "areaOnly": true
+    }
+   ],
+   "stale": [],
+   "topLevel": [
+    "epoch",
+    "seq",
+    "serverTime",
+    "threats"
+   ],
+   "shape": {
+    "type": "object",
+    "fields": {
+     "epoch": {
+      "type": "string"
+     },
+     "seq": {
+      "type": "number"
+     },
+     "serverTime": {
+      "type": "string"
+     },
+     "threats": {
+      "type": "array",
+      "length": 12,
+      "item": {
+       "type": "object",
+       "fields": {
+        "id": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "type": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "title": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "region": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "district": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "locality": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "lat": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "12/12"
+        },
+        "lon": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "12/12"
+        },
+        "heading": {
+         "types": [
+          "number",
+          "null"
+         ],
+         "presentIn": "12/12"
+        },
+        "confidenceLevel": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "sourceCount": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "12/12"
+        },
+        "count": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "5/12"
+        },
+        "updatedAt": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "explanationShort": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "status": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "confirmedAt": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "11/12"
+        },
+        "uncertaintyKm": {
+         "types": [
+          "number"
+         ],
+         "presentIn": "12/12"
+        },
+        "positionQuality": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "trail": {
+         "types": [
+          "array"
+         ],
+         "presentIn": "6/12",
+         "nested": {
+          "type": "array",
+          "length": 3,
+          "item": {
+           "types": [
+            "object"
+           ]
+          }
+         }
+        },
+        "lifecycle": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "displayConfidence": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "12/12"
+        },
+        "destination": {
+         "types": [
+          "boolean"
+         ],
+         "presentIn": "8/12"
+        },
+        "presumptiveCourse": {
+         "types": [
+          "boolean"
+         ],
+         "presentIn": "7/12"
+        },
+        "velocity": {
+         "types": [
+          "object"
+         ],
+         "presentIn": "1/12",
+         "nested": {
+          "type": "object",
+          "fields": {
+           "bearingDeg": {
+            "type": "number"
+           },
+           "speedKmh": {
+            "type": "number"
+           }
+          }
+         }
+        },
+        "areaOnly": {
+         "types": [
+          "boolean"
+         ],
+         "presentIn": "1/12"
+        }
+       }
+      }
+     }
+    }
+   },
+   "samples": [
+    {
+     "id": "trk_00473051",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Харківська область",
+     "district": "",
+     "locality": "Великий Бурлук",
+     "lat": 50.11954515407805,
+     "lon": 37.28199852071137,
+     "heading": 128.916,
+     "confidenceLevel": "medium",
+     "sourceCount": 3,
+     "count": 1,
+     "updatedAt": "2026-12-26T09:48:43Z",
+     "explanationShort": "БпЛА курсом на Великий Бурлук. Підтверджень: 3.",
+     "status": "active",
+     "confirmedAt": "2026-12-26T09:48:43Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "approx",
+     "trail": [
+      {
+       "lat": 50.291,
+       "lon": 36.945,
+       "t": "2026-12-26T09:09:29Z"
+      },
+      {
+       "lat": 50.16273,
+       "lon": 37.34524,
+       "t": "2026-12-26T09:41:15Z"
+      },
+      {
+       "lat": 50.063,
+       "lon": 37.391,
+       "t": "2026-12-26T09:45:04Z"
+      }
+     ],
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true,
+     "presumptiveCourse": true
+    },
+    {
+     "id": "trk_00473068",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Харківська область",
+     "district": "",
+     "locality": "Дворічна",
+     "lat": 49.76643041720583,
+     "lon": 37.639746538728396,
+     "heading": 111.082,
+     "confidenceLevel": "medium",
+     "sourceCount": 5,
+     "count": 1,
+     "updatedAt": "2026-12-26T09:48:43Z",
+     "explanationShort": "БпЛА курсом на Дворічна. Підтверджень: 5.",
+     "status": "active",
+     "confirmedAt": "2026-12-26T09:48:43Z",
+     "uncertaintyKm": 25,
+     "positionQuality": "approx",
+     "trail": [
+      {
+       "lat": 49.708,
+       "lon": 37.166,
+       "t": "2026-12-26T09:10:55Z"
+      },
+      {
+       "lat": 49.81667,
+       "lon": 36.73333,
+       "t": "2026-12-26T09:39:22Z"
+      },
+      {
+       "lat": 49.708,
+       "lon": 37.166,
+       "t": "2026-12-26T09:41:15Z"
+      },
+      {
+       "lat": 49.85099,
+       "lon": 37.68482,
+       "t": "2026-12-26T09:46:49Z"
+      }
+     ],
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true
+    },
+    {
+     "id": "trk_00473076",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Рівненська область",
+     "district": "",
+     "locality": "Гоща",
+     "lat": 50.60246,
+     "lon": 26.68097,
+     "heading": 267.017,
+     "confidenceLevel": "high",
+     "sourceCount": 7,
+     "count": 1,
+     "updatedAt": "2026-12-26T09:54:30Z",
+     "explanationShort": "БпЛА — Гоща, Рівненська область. Підтверджень: 7.",
+     "status": "active",
+     "confirmedAt": "2026-12-26T09:54:30Z",
+     "uncertaintyKm": 10,
+     "positionQuality": "confirmed",
+     "trail": [
+      {
+       "lat": 50.83692,
+       "lon": 27.77151,
+       "t": "2026-12-26T09:20:01Z"
+      },
+      {
+       "lat": 50.61921,
+       "lon": 27.15795,
+       "t": "2026-12-26T09:36:51Z"
+      },
+      {
+       "lat": 50.60246,
+       "lon": 26.68097,
+       "t": "2026-12-26T09:39:08Z"
+      }
+     ],
+     "lifecycle": "confirmed",
+     "displayConfidence": "high"
+    }
+   ],
+   "scalarFields": {
+    "epoch": "rt-330a299a",
+    "seq": 58905,
+    "serverTime": "2026-12-26T09:55:10.405Z"
+   }
+  },
+  {
+   "path": "alerts",
+   "status": 200,
+   "ms": 18,
+   "contentType": "application/json",
+   "bytes": 3806,
+   "cors": "*",
+   "topLevel": [
+    "version",
+    "updatedAt",
+    "raions",
+    "oblasts"
+   ],
+   "shape": {
+    "type": "object",
+    "fields": {
+     "version": {
+      "type": "number"
+     },
+     "updatedAt": {
+      "type": "string"
+     },
+     "raions": {
+      "type": "array",
+      "length": 25,
+      "item": {
+       "type": "object",
+       "fields": {
+        "key": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "25/25"
+        },
+        "name": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "25/25"
+        },
+        "oblast": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "25/25"
+        },
+        "since": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "25/25"
+        },
+        "level": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "25/25"
+        }
+       }
+      }
+     },
+     "oblasts": {
+      "type": "array",
+      "length": 3,
+      "item": {
+       "type": "object",
+       "fields": {
+        "key": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        },
+        "name": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        },
+        "oblast": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        },
+        "since": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        },
+        "level": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "3/3"
+        }
+       }
+      }
+     }
+    }
+   },
+   "samples": [
+    {
+     "key": "бахмутський",
+     "name": "Бахмутський район",
+     "oblast": "Донецька область",
+     "since": "2026-12-25T21:21:19.091657Z",
+     "level": "red"
+    },
+    {
+     "key": "бердянський",
+     "name": "Бердянський район",
+     "oblast": "Запорізька область",
+     "since": "2026-12-26T08:55:49.898097Z",
+     "level": "red"
+    },
+    {
+     "key": "бориспільський",
+     "name": "Бориспільський район",
+     "oblast": "Київська область",
+     "since": "2026-12-26T09:37:01.806482Z",
+     "level": "yellow"
+    }
+   ],
+   "scalarFields": {
+    "version": 1798278894,
+    "updatedAt": "2026-12-26T09:54:54.974349326Z"
+   }
+  },
+  {
+   "path": "messages",
+   "status": 200,
+   "ms": 45,
+   "contentType": "application/json",
+   "bytes": 20944,
+   "cors": "*",
+   "topLevel": [
+    "messages",
+    "updatedAt"
+   ],
+   "shape": {
+    "type": "object",
+    "fields": {
+     "messages": {
+      "type": "array",
+      "length": 120,
+      "item": {
+       "type": "object",
+       "fields": {
+        "channel": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "50/50"
+        },
+        "text": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "50/50"
+        },
+        "date": {
+         "types": [
+          "string"
+         ],
+         "presentIn": "50/50"
+        }
+       }
+      }
+     },
+     "updatedAt": {
+      "type": "string"
+     }
+    }
+   },
+   "samples": [
+    {
+     "channel": "@UkraineAlarmSignal",
+     "text": "🟢 Куп'янський район (Харківська обл.)\nВідбій тривоги. Будьте обережні!",
+     "date": "2026-12-26T09:54:48Z"
+    },
+    {
+     "channel": "@ua_radar_raket",
+     "text": "⚠️ Київщина: 1 на Бориспіль\n\n⚠️ Рівненщина: 1 на Гощу з Хмельниччини",
+     "date": "2026-12-26T09:54:30Z"
+    },
+    {
+     "channel": "@nikalert",
+     "text": "🔧 ОПАЛЕННЯ ПІД КЛЮЧ\nПП \"Водоприлад-сервіс\" \n\n✅ Котли \n✅ Конвектори\n✅ Лічильники день/ніч\n\n✍️ Оформлення пільгового тарифу на електроопалення.\n\n☎️ 050-809-29-67…",
+     "date": "2026-12-26T09:54:29Z"
+    }
+   ],
+   "scalarFields": {
+    "updatedAt": "2026-12-26T09:55:05.700863267Z"
+   }
+  }
+ ],
+ "ws": {
+  "url": "/stream",
+  "frames": [
+   {
+    "type": "snapshot",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "threats": {
+       "type": "array",
+       "length": 12,
+       "item": {
+        "type": "object",
+        "fields": {
+         "id": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "type": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "title": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "region": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "district": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "locality": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "lat": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "12/12"
+         },
+         "lon": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "12/12"
+         },
+         "heading": {
+          "types": [
+           "number",
+           "null"
+          ],
+          "presentIn": "12/12"
+         },
+         "confidenceLevel": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "sourceCount": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "12/12"
+         },
+         "count": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "5/12"
+         },
+         "updatedAt": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "explanationShort": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "status": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "confirmedAt": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "11/12"
+         },
+         "uncertaintyKm": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "12/12"
+         },
+         "positionQuality": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "trail": {
+          "types": [
+           "array"
+          ],
+          "presentIn": "6/12",
+          "nested": {
+           "type": "array",
+           "length": 3,
+           "item": {
+            "types": [
+             "object"
+            ]
+           }
+          }
+         },
+         "lifecycle": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "displayConfidence": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "12/12"
+         },
+         "destination": {
+          "types": [
+           "boolean"
+          ],
+          "presentIn": "8/12"
+         },
+         "presumptiveCourse": {
+          "types": [
+           "boolean"
+          ],
+          "presentIn": "7/12"
+         },
+         "velocity": {
+          "types": [
+           "object"
+          ],
+          "presentIn": "1/12",
+          "nested": {
+           "type": "object",
+           "fields": {
+            "bearingDeg": {
+             "type": "number"
+            },
+            "speedKmh": {
+             "type": "number"
+            }
+           }
+          }
+         },
+         "areaOnly": {
+          "types": [
+           "boolean"
+          ],
+          "presentIn": "1/12"
+         }
+        }
+       }
+      }
+     }
+    },
+    "sample": {
+     "threats": [
+      {
+       "id": "trk_00473051",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Харківська область",
+       "district": "",
+       "locality": "Великий Бурлук",
+       "lat": 50.11954515407805,
+       "lon": 37.28199852071137,
+       "heading": 128.916,
+       "confidenceLevel": "medium",
+       "sourceCount": 3,
+       "count": 1,
+       "updatedAt": "2026-12-26T09:48:43Z",
+       "explanationShort": "БпЛА курсом на Великий Бурлук. Підтверджень: 3.",
+       "status": "active",
+       "confirmedAt": "2026-12-26T09:48:43Z",
+       "uncertaintyKm": 4,
+       "positionQuality": "approx",
+       "trail": [
+        "{…}",
+        "{…}",
+        "{…}"
+       ],
+       "lifecycle": "uncertain",
+       "displayConfidence": "medium",
+       "destination": true,
+       "presumptiveCourse": true
+      },
+      {
+       "id": "trk_00473068",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Харківська область",
+       "district": "",
+       "locality": "Дворічна",
+       "lat": 49.76643041720583,
+       "lon": 37.639746538728396,
+       "heading": 111.082,
+       "confidenceLevel": "medium",
+       "sourceCount": 5,
+       "count": 1,
+       "updatedAt": "2026-12-26T09:48:43Z",
+       "explanationShort": "БпЛА курсом на Дворічна. Підтверджень: 5.",
+       "status": "active",
+       "confirmedAt": "2026-12-26T09:48:43Z",
+       "uncertaintyKm": 25,
+       "positionQuality": "approx",
+       "trail": [
+        "{…}",
+        "{…}",
+        "{…}",
+        "{…}"
+       ],
+       "lifecycle": "uncertain",
+       "displayConfidence": "medium",
+       "destination": true
+      },
+      {
+       "id": "trk_00473076",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Рівненська область",
+       "district": "",
+       "locality": "Гоща",
+       "lat": 50.60246,
+       "lon": 26.68097,
+       "heading": 267.017,
+       "confidenceLevel": "high",
+       "sourceCount": 7,
+       "count": 1,
+       "updatedAt": "2026-12-26T09:54:30Z",
+       "explanationShort": "БпЛА — Гоща, Рівненська область. Підтверджень: 7.",
+       "status": "active",
+       "confirmedAt": "2026-12-26T09:54:30Z",
+       "uncertaintyKm": 10,
+       "positionQuality": "confirmed",
+       "trail": [
+        "{…}",
+        "{…}",
+        "{…}"
+       ],
+       "lifecycle": "confirmed",
+       "displayConfidence": "high"
+      },
+      {
+       "id": "trk_00473090",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Сумська область",
+       "district": "",
+       "locality": "Жолдаки",
+       "lat": 51.39452098223464,
+       "lon": 33.33843315294416,
+       "heading": 207.2,
+       "confidenceLevel": "medium",
+       "sourceCount": 1,
+       "updatedAt": "2026-12-26T09:51:04Z",
+       "explanationShort": "БпЛА — Жолдаки, Сумська область. Підтверджень: 1.",
+       "status": "active",
+       "velocity": {
+        "bearingDeg": 207.2,
+        "speedKmh": 192
+       },
+       "confirmedAt": "2026-12-26T09:47:42Z",
+       "uncertaintyKm": 25,
+       "positionQuality": "confirmed",
+       "trail": [
+        "{…}",
+        "{…}"
+       ],
+       "lifecycle": "tracking",
+       "displayConfidence": "medium"
+      },
+      {
+       "id": "trk_00473095",
+       "type": "uav",
+       "title": "БпЛА",
+       "region": "Київська область",
+       "district": "",
+       "locality": "Бориспіль",
+       "lat": 50.436947942410036,
+       "lon": 31.005600454805055,
+       "heading": 201.039,
+       "confidenceLevel": "medium",
+       "sourceCount": 5,
+       "count": 1,
+       "updatedAt": "2026-12-26T09:54:30Z",
+       "explanationShort": "БпЛА курсом на Бориспіль. Підтверджень: 5.",
+       "status": "active",
+       "confirmedAt": "2026-12-26T09:54:30Z",
+       "uncertaintyKm": 4,
+       "positionQuality": "approx",
+       "trail": [
+        "{…}",
+        "{…}",
+        "{…}"
+       ],
+       "lifecycle": "uncertain",
+       "displayConfidence": "medium",
+       "destination": true,
+       "presumptiveCourse": true
+      }
+     ]
+    }
+   },
+   {
+    "type": "alerts",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "version": {
+       "type": "number"
+      },
+      "updatedAt": {
+       "type": "string"
+      },
+      "raions": {
+       "type": "array",
+       "length": 25,
+       "item": {
+        "type": "object",
+        "fields": {
+         "key": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "25/25"
+         },
+         "name": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "25/25"
+         },
+         "oblast": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "25/25"
+         },
+         "since": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "25/25"
+         },
+         "level": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "25/25"
+         }
+        }
+       }
+      },
+      "oblasts": {
+       "type": "array",
+       "length": 3,
+       "item": {
+        "type": "object",
+        "fields": {
+         "key": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         },
+         "name": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         },
+         "oblast": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         },
+         "since": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         },
+         "level": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         }
+        }
+       }
+      }
+     }
+    },
+    "sample": {
+     "version": 1798278894,
+     "updatedAt": "2026-12-26T09:54:54.974349326Z",
+     "raions": [
+      {
+       "key": "бахмутський",
+       "name": "Бахмутський район",
+       "oblast": "Донецька область",
+       "since": "2026-12-25T21:21:19.091657Z",
+       "level": "red"
+      },
+      {
+       "key": "бердянський",
+       "name": "Бердянський район",
+       "oblast": "Запорізька область",
+       "since": "2026-12-26T08:55:49.898097Z",
+       "level": "red"
+      },
+      {
+       "key": "бориспільський",
+       "name": "Бориспільський район",
+       "oblast": "Київська область",
+       "since": "2026-12-26T09:37:01.806482Z",
+       "level": "yellow"
+      },
+      {
+       "key": "броварський",
+       "name": "Броварський район",
+       "oblast": "Київська область",
+       "since": "2026-12-26T09:37:08.812757Z",
+       "level": "yellow"
+      },
+      {
+       "key": "василівський",
+       "name": "Василівський район",
+       "oblast": "Запорізька область",
+       "since": "2026-12-26T08:55:49.904539Z",
+       "level": "red"
+      }
+     ],
+     "oblasts": [
+      {
+       "key": "автономна республіка крим",
+       "name": "Автономна Республіка Крим",
+       "oblast": "Автономна Республіка Крим",
+       "since": "2022-12-10T22:22:00Z",
+       "level": "red"
+      },
+      {
+       "key": "луганська",
+       "name": "Луганська область",
+       "oblast": "Луганська область",
+       "since": "2026-11-02T02:06:27.934655Z",
+       "level": "red"
+      },
+      {
+       "key": "севастополь",
+       "name": "Севастополь",
+       "oblast": "Автономна Республіка Крим",
+       "since": "2022-12-10T22:22:00Z",
+       "level": "red"
+      }
+     ]
+    }
+   },
+   {
+    "type": "heartbeat",
+    "keys": [
+     "type",
+     "ts"
+    ],
+    "shape": {
+     "type": "null"
+    },
+    "sample": {
+     "type": "heartbeat",
+     "ts": "2026-12-26T09:55:13.821Z"
+    }
+   },
+   {
+    "type": "upsert",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "id": {
+       "type": "string"
+      },
+      "type": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "district": {
+       "type": "string"
+      },
+      "locality": {
+       "type": "string"
+      },
+      "lat": {
+       "type": "number"
+      },
+      "lon": {
+       "type": "number"
+      },
+      "heading": {
+       "type": "number"
+      },
+      "confidenceLevel": {
+       "type": "string"
+      },
+      "sourceCount": {
+       "type": "number"
+      },
+      "count": {
+       "type": "number"
+      },
+      "updatedAt": {
+       "type": "string"
+      },
+      "explanationShort": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "confirmedAt": {
+       "type": "string"
+      },
+      "uncertaintyKm": {
+       "type": "number"
+      },
+      "positionQuality": {
+       "type": "string"
+      },
+      "trail": {
+       "type": "array",
+       "length": 3,
+       "item": {
+        "type": "object",
+        "fields": {
+         "lat": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "3/3"
+         },
+         "lon": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "3/3"
+         },
+         "t": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         }
+        }
+       }
+      },
+      "lifecycle": {
+       "type": "string"
+      },
+      "displayConfidence": {
+       "type": "string"
+      },
+      "destination": {
+       "type": "boolean"
+      },
+      "presumptiveCourse": {
+       "type": "boolean"
+      }
+     }
+    },
+    "sample": {
+     "id": "trk_00473095",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Київська область",
+     "district": "",
+     "locality": "Бориспіль",
+     "lat": 50.436947942410036,
+     "lon": 31.005600454805055,
+     "heading": 201.039,
+     "confidenceLevel": "medium",
+     "sourceCount": 6,
+     "count": 1,
+     "updatedAt": "2026-12-26T09:55:14Z",
+     "explanationShort": "БпЛА курсом на Бориспіль. Підтверджень: 6.",
+     "status": "active",
+     "confirmedAt": "2026-12-26T09:55:14Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "approx",
+     "trail": [
+      {
+       "lat": 49.78949,
+       "lon": 32.69794,
+       "t": "2026-12-26T09:31:08Z"
+      },
+      {
+       "lat": 49.95891,
+       "lon": 32.15028,
+       "t": "2026-12-26T09:44:57Z"
+      },
+      {
+       "lat": 50.353,
+       "lon": 30.955,
+       "t": "2026-12-26T09:54:14Z"
+      }
+     ],
+     "lifecycle": "uncertain",
+     "displayConfidence": "medium",
+     "destination": true,
+     "presumptiveCourse": true
+    }
+   },
+   {
+    "type": "heartbeat",
+    "keys": [
+     "type",
+     "ts"
+    ],
+    "shape": {
+     "type": "null"
+    },
+    "sample": {
+     "type": "heartbeat",
+     "ts": "2026-12-26T09:55:27.819Z"
+    }
+   },
+   {
+    "type": "upsert",
+    "keys": [
+     "type",
+     "ts",
+     "data"
+    ],
+    "shape": {
+     "type": "object",
+     "fields": {
+      "id": {
+       "type": "string"
+      },
+      "type": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "district": {
+       "type": "string"
+      },
+      "locality": {
+       "type": "string"
+      },
+      "lat": {
+       "type": "number"
+      },
+      "lon": {
+       "type": "number"
+      },
+      "heading": {
+       "type": "number"
+      },
+      "confidenceLevel": {
+       "type": "string"
+      },
+      "sourceCount": {
+       "type": "number"
+      },
+      "count": {
+       "type": "number"
+      },
+      "updatedAt": {
+       "type": "string"
+      },
+      "explanationShort": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "confirmedAt": {
+       "type": "string"
+      },
+      "uncertaintyKm": {
+       "type": "number"
+      },
+      "positionQuality": {
+       "type": "string"
+      },
+      "trail": {
+       "type": "array",
+       "length": 3,
+       "item": {
+        "type": "object",
+        "fields": {
+         "lat": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "3/3"
+         },
+         "lon": {
+          "types": [
+           "number"
+          ],
+          "presentIn": "3/3"
+         },
+         "t": {
+          "types": [
+           "string"
+          ],
+          "presentIn": "3/3"
+         }
+        }
+       }
+      },
+      "lifecycle": {
+       "type": "string"
+      },
+      "displayConfidence": {
+       "type": "string"
+      },
+      "presumptiveCourse": {
+       "type": "boolean"
+      }
+     }
+    },
+    "sample": {
+     "id": "trk_00473095",
+     "type": "uav",
+     "title": "БпЛА",
+     "region": "Київська область",
+     "district": "",
+     "locality": "Бориспіль",
+     "lat": 50.353,
+     "lon": 30.955,
+     "heading": 97.089,
+     "confidenceLevel": "high",
+     "sourceCount": 7,
+     "count": 1,
+     "updatedAt": "2026-12-26T09:55:24Z",
+     "explanationShort": "БпЛА — Бориспіль, Київська область. Підтверджень: 7.",
+     "status": "active",
+     "confirmedAt": "2026-12-26T09:55:24Z",
+     "uncertaintyKm": 4,
+     "positionQuality": "confirmed",
+     "trail": [
+      {
+       "lat": 49.78949,
+       "lon": 32.69794,
+       "t": "2026-12-26T09:31:08Z"
+      },
+      {
+       "lat": 49.95891,
+       "lon": 32.15028,
+       "t": "2026-12-26T09:44:57Z"
+      },
+      {
+       "lat": 50.353,
+       "lon": 30.955,
+       "t": "2026-12-26T09:54:14Z"
+      }
+     ],
+     "lifecycle": "confirmed",
+     "displayConfidence": "high",
+     "presumptiveCourse": true
+    }
+   }
+  ],
+  "opened": true
+ }
+}
